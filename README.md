@@ -1,4 +1,4 @@
-# Learn IA Factory — v0.8.0
+# Learn IA Factory — v0.8.1
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
@@ -131,8 +131,14 @@ Prueba desde PowerShell: `curl.exe --max-time 5 http://127.0.0.1:20006/api/tags`
 
 ## Recetas de desarrollo (0.8.0)
 
-Una plantilla crea un proyecto nuevo; una receta incorpora una funcionalidad a un proyecto existente. En **Proyectos y plantillas → Recetas de desarrollo**, selecciona Gestión de clientes 1.0.0 y un proyecto RBAC 1.0.0. Genera la vista previa, revisa los archivos y aplica solo si no hay conflictos. No se usa Ollama para copiar código repetitivo.
+Una plantilla crea un proyecto nuevo; una receta incorpora una funcionalidad a un proyecto existente. En **Recetas → Recetas de desarrollo**, selecciona Gestión de clientes 1.0.0 y un proyecto RBAC 1.0.0. Genera la vista previa, revisa los archivos y aplica solo si no hay conflictos. No se usa Ollama para copiar código repetitivo.
 
 La receta preserva el resto del proyecto, verifica SHA-256, registra respaldo de los originales en `.factory-recipes/tx-.../backup` y no sobrescribe cambios incompatibles ni vuelve a aplicar una receta ya registrada. No modificar archivos simultáneamente desde otro editor/proceso durante la aplicación. Una interrupción puede conservar el bloqueo; no borrarlo sin revisar el journal.
 
 La aplicación confirma integridad de archivos, **no** despliegue ni aceptación funcional de tu proyecto. Después de aplicar, inicia el proyecto con su `start.cmd` para reconstruir imágenes sin eliminar volúmenes; verifica Clientes con el usuario Super Admin. Consulte [lección 15](documentation/lecciones/15-recipe-engineering.md).
+
+## Interfaz 0.8.1
+
+La aplicación Learn IA Factory en el puerto 21001 ahora distribuye el trabajo en cinco vistas: Resumen, Ejecuciones, Proyectos, Recetas y Sistema. El menú lateral permite cambiar de vista sin reiniciar el backend ni descartar los formularios. La navegación mantiene la sección en el hash de la URL; el tema se elige según el sistema y se puede cambiar desde el menú, conservando la preferencia en el navegador. En Sistema se muestra el inventario de Ollama y su diagnóstico. No se modificaron las plantillas ni las recetas existentes ni la interfaz del proyecto de mantenimiento en 21301.
+
+Pruebas: `npm test`, `npm run test:api`, `npm run test:ui` y `npm run frontend:build`. test:ui renderiza componentes React reales mediante SSR de Vite; no simula clics ni sustituye la prueba en navegador.

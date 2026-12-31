@@ -34,7 +34,7 @@ Añade Clientes a RBAC 1.0.0, incluyendo módulo NestJS, validación, almacenami
 
 ## Laboratorio
 
-En la interfaz de la fábrica, en Proyectos y plantillas → Recetas de desarrollo, elegir Gestión de clientes y maintenance-rbac. Vista previa lista los archivos a modificar y los nuevos. Si hay conflicto, no forzar: revisar y elaborar una versión compatible. Aplicar cuando READY; la receta se registra y no se reejecuta.
+En la interfaz de la fábrica, en Recetas → Recetas de desarrollo, elegir Gestión de clientes y maintenance-rbac. Vista previa lista los archivos a modificar y los nuevos. Si hay conflicto, no forzar: revisar y elaborar una versión compatible. Aplicar cuando READY; la receta se registra y no se reejecuta.
 
 También se puede ejecutar desde la raíz:
 

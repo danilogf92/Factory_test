@@ -156,3 +156,7 @@ Recargue la página durante una tarea. El GET recupera el estado de la API, que 
 ## 7. Siguiente paso
 
 0.5.0: gestor de plantillas BASE NestJS + React, copia determinista y validación inicial sin pedir al LLM que reconstruya boilerplate. AUTH y RBAC se agregarán como versiones posteriores. Primero validaremos esta interfaz en Windows.
+
+## Rediseño 0.8.1
+
+El menú de la fábrica divide Resumen, Ejecuciones, Proyectos, Recetas y Sistema. El hash de la URL conserva la vista seleccionada; una ruta desconocida vuelve a Resumen. El tema claro/oscuro se guarda en localStorage y respeta el tema del sistema si no hay preferencia. Las vistas se ocultan con hidden sin desmontar formularios y planes de recetas; sus datos continúan dependiendo de los contratos API existentes. El estado de tareas sigue en memoria de la API. El backend, las plantillas y el motor de recetas mantienen el comportamiento previo.

@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 0.8.1 — Rediseño de la fábrica (candidato)
+
+- Navegación lateral y cinco secciones separadas; responsive y tema claro/oscuro persistido.
+- Resumen con métricas reales, actividad reciente y accesos a proyectos, recetas y ejecuciones. Sistema con diagnóstico y catálogo de modelos.
+- Resumen de archivos del plan de recetas; formularios y selección se conservan al navegar.
+- No modifica las plantillas ni las recetas deterministas ni el sistema de mantenimiento. Prueba visual Windows pendiente.
+
 ## 0.8.0 — Recipe Engineering (candidato)
 
 - Catálogo independiente de recetas; vista previa de archivos, validación SHA-256 y precondiciones de integración, publicación exclusiva con respaldo, rollback y bloqueo por proyecto.

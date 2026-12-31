@@ -3,7 +3,7 @@ import {api} from "../services/api.js";
 import {RecipePanel} from "./RecipePanel.jsx";
 import {usePolling} from "../hooks/usePolling.js";
 
-export function ProjectPanel(){
+export function ProjectPanel({mode="projects"}){
   const catalog=usePolling(api.templates,0),inventory=usePolling(api.projects,0);
   const [name,setName]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[created,setCreated]=useState(null);
   const lock=useRef(false);
@@ -21,7 +21,8 @@ export function ProjectPanel(){
     } catch(err){setError(err.message+" Consulta los proyectos antes de volver a crear.");}
     finally{lock.current=false;setBusy(false);inventory.refresh();}
   }
-  return <section className="panel project-panel">
+  return <>
+    <section className="panel project-panel" hidden={mode!=="projects"}>
     <div className="panel-head"><div><h2>Proyectos y plantillas</h2><p>Copia una base versionada sin utilizar Ollama.</p></div><button className="secondary small" onClick={()=>{catalog.refresh();inventory.refresh();}}>Actualizar proyectos</button></div>
     <div className="project-grid">
       <form onSubmit={create}>
@@ -43,6 +44,7 @@ export function ProjectPanel(){
         {projects.length===0?<div className="empty">{inventory.loading?"Consultando proyectos…":"No hay proyectos registrados."}</div>:<div className="project-list">{projects.map(p=><div className="project-item" key={p.name}><div className="task-top"><strong>{p.name}</strong><span className={"badge "+(p.status==="SCAFFOLDED"?"neutral":"warning")}>{p.status==="SCAFFOLDED"?"Copia registrada":"Sin registro"}</span></div><small>{p.version?p.template.toUpperCase()+" "+p.version:"Revisar directorio"}</small><code>{p.path}</code></div>)}</div>}
       </div>
     </div>
-    <RecipePanel projects={projects} inventoryError={inventory.error} refreshProjects={inventory.refresh}/>
-  </section>;
+    </section>
+    <section className="panel project-panel" hidden={mode!=="recipes"}><RecipePanel projects={projects} inventoryError={inventory.error} refreshProjects={inventory.refresh}/></section>
+  </>;
 }

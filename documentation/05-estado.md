@@ -131,3 +131,10 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Runtime Linux: fábrica arrancada y catálogo, proyecto, plan, aplicación y bloqueo repetido comprobados por proxy Vite con Ollama desconectado; asset RecipePanel servido. NestJS 21300/Vite 21301 de copia modificada sirvieron módulo Clientes; acceso sin cookie 401, readiness 503 (MongoDB/Redis ausentes). Pruebas CRUD usaron almacén de prueba inyectado y guard HTTP real.
 - Docker, MongoDB/Redis reales y Windows no disponibles en este entorno; interacción visual no verificada por navegador local faltante. Aplicación en el proyecto del usuario y aceptación Docker pendientes. No se marca receta PASSED automáticamente.
 - Próxima receta propuesta: Equipos (relación con cliente), después Tickets/órdenes de mantenimiento y bitácoras. Cada receta tendrá versión, dependencias, precondiciones y pruebas. No se implementan todavía.
+
+## Actualización 0.8.1 (candidato de interfaz)
+
+- Usuario confirmó que REC-001 aplicó 15 archivos con respaldo; su aceptación funcional Docker todavía no fue informada.
+- Rediseño de Learn IA Factory (21001): navegación por hash con cinco vistas; tema claro/oscuro persistido, adaptación móvil; resumen de métricas, catálogo y diagnóstico Ollama, paneles separados, resumen de plan de receta. No modifica el proyecto maintenance-rbac (21301), plantilla RBAC ni código de receta existente.
+- Verificado: 114/114 harness, 12/12 HTTP, 2/2 SSR React real mediante Vite; build de frontend. Runtime Linux: catálogo, ruta de salud 0.8.1, HTML, CSS, Sidebar/Overview/SystemPanel servidos, creación de proyecto, vista previa, aplicación y conflicto repetido por proxy.
+- No se pudo realizar prueba interactiva visual en navegador Windows (binario Chromium local ausente). No se afirma que el diseño haya sido aceptado por el usuario. Ollama real y Docker del usuario quedan sin modificar.

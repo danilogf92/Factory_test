@@ -23,7 +23,7 @@ async function waitFor(request,id,status) {
 }
 test("HTTP real: salud y listado de modelos",async t=>{
   const {request}=await fixture(t);
-  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.8.0");
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.8.1");
   const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
 });
 test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{

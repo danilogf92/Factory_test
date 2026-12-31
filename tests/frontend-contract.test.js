@@ -42,3 +42,18 @@ test("Frontend: enviar contrato JSON solo una vez",async()=>{
  }});
  assert.equal(calls,1);assert.equal(result.id,"example");
 });
+
+test("Navegación: cinco vistas definidas y URL inválida vuelve al resumen",async()=>{
+ const {SECTIONS,sectionFromHash}=await import("../src/frontend/src/services/navigation.js");
+ assert.deepEqual(SECTIONS.map(s=>s.id),["overview","executions","projects","recipes","system"]);
+ for(const s of SECTIONS)assert.equal(sectionFromHash("#"+s.id),s.id);
+ for(const value of ["#unknown","#../auth","",null])assert.equal(sectionFromHash(value),"overview");
+});
+test("Tema: respeta la elección válida y el tema del sistema",async()=>{
+ const {preferredTheme}=await import("../src/frontend/src/services/navigation.js");
+ assert.equal(preferredTheme("light",true),"light");assert.equal(preferredTheme("dark",false),"dark");assert.equal(preferredTheme("invalid",true),"dark");assert.equal(preferredTheme(null,false),"light");
+});
+test("Inventario: tamaños comunicados por Ollama, sin números inventados",async()=>{
+ const {formatBytes}=await import("../src/frontend/src/services/navigation.js");
+ assert.equal(formatBytes(0),"0 B");assert.equal(formatBytes(1024),"1 KiB");assert.equal(formatBytes(1024**3),"1 GiB");assert.equal(formatBytes(undefined),"—");assert.equal(formatBytes(-1),"—");
+});

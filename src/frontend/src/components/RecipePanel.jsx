@@ -10,6 +10,11 @@ export function RecipePanel({projects,inventoryError,refreshProjects}){
   const recipe=recipes.find(r=>r.id+"@"+r.version===selection);
   const compatible=projects.filter(p=>p.status==="SCAFFOLDED"&&p.template===recipe?.template&&p.version===recipe?.templateVersion);
   const target=compatible.find(p=>p.name===project);
+  const counts=plan?{
+    create:plan.files.filter(f=>f.action==="CREATE").length,
+    replace:plan.files.filter(f=>f.action==="REPLACE").length,
+    conflict:plan.files.filter(f=>f.action==="CONFLICT"||f.action==="MODIFIED").length+plan.checks.filter(c=>c.status==="CONFLICT").length
+  }:null;
   function reset(){setPlan(null);setReceipt(null);setError("");}
   const input=()=>({project,recipe:recipe.id,version:recipe.version});
   async function preview(){
@@ -39,8 +44,9 @@ export function RecipePanel({projects,inventoryError,refreshProjects}){
       {error&&<p className="notice danger" role="alert">{error}</p>}
       {catalog.error&&<p className="notice warning">{catalog.error}</p>}
     </div><div>
-      {receipt?<div className="notice success"><strong>Receta aplicada al código</strong><p>{receipt.files.length} archivos · respaldo {receipt.transaction}</p><p>Pendiente de verificar y desplegar. Consulta la documentación del proyecto.</p></div>:plan?<div>
+      {receipt?<div className="notice success" role="status"><strong>Receta aplicada al código</strong><p>{receipt.files.length} archivos · respaldo {receipt.transaction}</p><p>Pendiente de verificar y desplegar. Consulta la documentación del proyecto.</p></div>:plan?<div>
         <div className="row"><strong>{plan.status==="READY"?"Plan sin conflictos":plan.status==="CONFLICT"?"Conflictos detectados":plan.status==="APPLIED_MODIFIED"?"Receta aplicada con cambios posteriores":"Receta ya aplicada"}</strong></div>
+        {counts&&<div className="plan-summary" aria-label="Resumen del plan"><div><small>Crear</small><strong>{counts.create}</strong></div><div><small>Modificar</small><strong>{counts.replace}</strong></div><div><small>Conflictos / cambios</small><strong className={counts.conflict?"warning":"success"}>{counts.conflict}</strong></div></div>}
         <div className="recipe-files">{plan.files.map(f=><div key={f.path} className="recipe-file"><span className={"badge "+(f.action==="CONFLICT"||f.action==="MODIFIED"?"warning":"neutral")}>{({CREATE:"Crear",REPLACE:"Modificar",CONFLICT:"Conflicto",APPLIED:"Aplicado",MODIFIED:"Modificado"})[f.action]}</span><code>{f.path}</code></div>)}
           {plan.checks.filter(c=>c.status==="CONFLICT").map(c=><div key={c.path} className="recipe-file"><span className="badge warning">Dependencia</span><code>{c.path}</code></div>)}</div>
         <p className="hint muted">Verificación pendiente: {plan.verification.join(" · ")}</p>
