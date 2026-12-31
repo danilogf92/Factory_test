@@ -23,6 +23,9 @@ export async function request(path, { body, signal, allowDegraded = false, fetch
   return data;
 }
 export const api = {
+  recipes: signal => request("/api/recipes",{signal}),
+  planRecipe: body => request("/api/recipes/plan",{body}),
+  applyRecipe: body => request("/api/recipes/apply",{body}),
   templates: signal => request("/api/templates",{signal}),
   projects: signal => request("/api/projects",{signal}),
   createProject: body => request("/api/projects",{body}),

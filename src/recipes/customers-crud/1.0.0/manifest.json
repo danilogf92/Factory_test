@@ -1,0 +1,144 @@
+{
+  "id": "customers-crud",
+  "version": "1.0.0",
+  "name": "Gestión de clientes",
+  "description": "CRUD protegido: alta, consulta paginada, edición y archivado/reactivación; sin borrado físico.",
+  "template": "rbac",
+  "templateVersion": "1.0.0",
+  "permissions": [
+    "customers:read",
+    "customers:write"
+  ],
+  "files": [
+    {
+      "path": "backend/customers.check.cjs",
+      "sha256": "8eca9a8826d9e8b18f548f1710051579de1b15b353e7c85e6ed5cbeb9b008e88",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "424850a3fec8fea0041ff1f2a2049d068f4e95c424cb4cd85b0a6f250623dee3",
+      "beforeSha256": "7dd341c4b263f14f82d667eac6d6b98968d8dc9357a0f186c265ce8fa00c02b3"
+    },
+    {
+      "path": "backend/src/app.module.ts",
+      "sha256": "894eeb819413c48bc22493a8b2401c36e476fa0b649814f1c441e9908b2f3909",
+      "beforeSha256": "661cced72d229e3f62bad07bd2fe212f720e898b8d7954d477b0158c9ecdcb69"
+    },
+    {
+      "path": "backend/src/customers/contracts.ts",
+      "sha256": "a4683ebf5024aacf4b711699ddc9bb2d1735be04d6bcfa8725347b2844d08e97",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/src/customers/customers.controller.ts",
+      "sha256": "d3d80bcbebf89c0f34e2de8c7b93bb2385cb591c92cbe2f6952dca314b3ead0d",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/src/customers/customers.module.ts",
+      "sha256": "d22904699630ec7ba896d44dd24358e47cd899c5d9c51f0b4d91c38e2eb025ac",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/src/customers/customers.service.ts",
+      "sha256": "f29c669ad81338c8ef7a9645a0199a39cf04e4a07cfeb8506ad4bcb1a1d3b961",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/src/customers/mongo-customers.store.ts",
+      "sha256": "3401fb8b5795dd62107d51cab7b575ae522a20f43cd61917d26d9dd97b51b836",
+      "beforeSha256": null
+    },
+    {
+      "path": "backend/src/rbac/roles.ts",
+      "sha256": "6b886bb96954c1a409ea8ba527bf4cfe8c6ec82c456b242d0bc325870c8c7c45",
+      "beforeSha256": "1af25e4614e48cf7730d815908edafd9756da8cf761c8047fa52459fc29c5902"
+    },
+    {
+      "path": "documentation/customers.md",
+      "sha256": "b0aee05b67ad0947747f9e063ee92bfb65a318da362ccaf98e61c08d2802f84b",
+      "beforeSha256": null
+    },
+    {
+      "path": "frontend/customers.check.mjs",
+      "sha256": "7265b645832549291e42d160d51bb96d156175bdb3d90fb88378028158a42640",
+      "beforeSha256": null
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "add62d7a6f3b668a7904764b0085b3c7bedfec2a07ec212f21dad23f035e2498",
+      "beforeSha256": "51c41ce2fa6a4f1bbe7cdd56ec759f6d6ecbc2af790cc608f2ff5209d2927b6e"
+    },
+    {
+      "path": "frontend/src/AdminPanel.tsx",
+      "sha256": "7e69dd4e6617866e7422c1576df3cbe0fab2a5f447567c6e6b2bb60f3b406c44",
+      "beforeSha256": "454f1cdcada08d44367566cd5e36d13ab313ab37173885048d3bb99a66c55081"
+    },
+    {
+      "path": "frontend/src/CustomersPanel.tsx",
+      "sha256": "d03fa6828f503606c6adf0a803bb8edc243901d41db1f411f177ff551cbc94c5",
+      "beforeSha256": null
+    },
+    {
+      "path": "frontend/src/admin.mjs",
+      "sha256": "bcda42de161002d91af5ebaa9e8e0881947a95370d438d1c3f3847cec7d98da2",
+      "beforeSha256": "1b5902fdda1b5d1c9b99091534f18f4ee3e14edcbb8af2a626281af181ecbe14"
+    }
+  ],
+  "verification": [
+    "backend: npm test",
+    "frontend: npm test && npm run build",
+    "Docker: start.cmd y flujo Clientes"
+  ],
+  "requiresFiles": [
+    {
+      "path": "backend/src/main.ts",
+      "sha256": "5f44680e6969e427000353afba651d418a0d2938545f27514885b671feb3fa20"
+    },
+    {
+      "path": "backend/src/auth/local-request.ts",
+      "sha256": "40d2db433293c371914cc153d162dfa169065bae8f07ef1f69f84a53811b767e"
+    },
+    {
+      "path": "backend/src/auth/auth.controller.ts",
+      "sha256": "ee6588059e14f619be1c26204352119380393b10bde64bd0c41d2426e60fed8e"
+    },
+    {
+      "path": "backend/src/auth/auth.module.ts",
+      "sha256": "c244832599b019e93fe68f109a78365114de73b74ec2013346dad9ba228af895"
+    },
+    {
+      "path": "backend/src/auth/auth.service.ts",
+      "sha256": "6c1f2cb8baf75e0590e2b2852550c84eecb94fbe760856b8cfbdfff1a3a71bbe"
+    },
+    {
+      "path": "backend/src/auth/contracts.ts",
+      "sha256": "b287523f65432ea98318d0095b42abe49cae2a6939cd775164d64bf641acc4cf"
+    },
+    {
+      "path": "backend/src/rbac/permission.guard.ts",
+      "sha256": "a9a692eb0d30a984ab7665bd45e3b61ff0e71c71ad81fdc9d69ea1cc31102a7b"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "sha256": "dfe0bc2e14e3a51eb0196088341de12db0079235984e2370ccc17b890fc89a0a"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "1f16b934627854ee7d8c1e5718d599dec4b87fa7dc083ec2010f1c06036dec8d"
+    },
+    {
+      "path": "frontend/src/auth.mjs",
+      "sha256": "31343ca77301a8da015b96cd4dc3682c01dcec5a4ae3043dd43cf3a078690424"
+    },
+    {
+      "path": "frontend/src/auth.d.mts",
+      "sha256": "adbe1ce9422d4d94d66a6cceeea95ef866aacf25a07d55363f0d12988713af1a"
+    },
+    {
+      "path": "frontend/src/admin.d.mts",
+      "sha256": "a0434478742ff00e64b2ee3b4d79500e350af0abcd220a0ab51479d1f744bed0"
+    }
+  ]
+}

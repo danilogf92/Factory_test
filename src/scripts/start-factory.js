@@ -63,12 +63,18 @@ async function main(){
     const data=await response.json();
     return Array.isArray(data.templates)&&data.templates.some(t=>t.id==="rbac"&&t.version==="1.0.0");
   };
+  const verifyRecipes=async response=>{
+    const data=await response.json();
+    return Array.isArray(data.recipes)&&data.recipes.some(r=>r.id==="customers-crud"&&r.version==="1.0.0");
+  };
   void start(["server.js"],apiDir,true);
   await ready("http://127.0.0.1:"+api+"/api/templates",verifyCatalog,Date.now()+15000);
+  await ready("http://127.0.0.1:"+api+"/api/recipes",verifyRecipes,Date.now()+5000);
   void start(["node_modules/vite/bin/vite.js"],uiDir,true);
   const base="http://127.0.0.1:"+ui;
   await ready(base,async r=>(await r.text()).includes('id="root"'),Date.now()+15000);
   await ready(base+"/api/templates",verifyCatalog,Date.now()+5000);
+  await ready(base+"/api/recipes",verifyRecipes,Date.now()+5000);
   console.log("Learn IA Factory lista: "+base+" (API y frontend verificados).");
   console.log("Ctrl+C detiene únicamente los servicios iniciados por este comando.");
 }

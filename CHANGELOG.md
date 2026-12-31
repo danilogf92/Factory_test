@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 0.8.0 — Recipe Engineering (candidato)
+
+- Catálogo independiente de recetas; vista previa de archivos, validación SHA-256 y precondiciones de integración, publicación exclusiva con respaldo, rollback y bloqueo por proyecto.
+- Primera receta Gestión de clientes 1.0.0 para RBAC: CRUD con archivado, MongoDB, permisos, React y pruebas.
+- CLI, Express y React integrados; arranque verifica el catálogo sin inferencia.
+- Docker y persistencia MongoDB del proyecto real, interacción visual Windows y prueba de inferencia real pendientes.
+
 ## 0.7.1 — Recuperación del catálogo Ollama (candidato)
 
 - Consulta periódica del catálogo: se recupera tras un arranque tardío del proveedor sin reenviar inferencias.

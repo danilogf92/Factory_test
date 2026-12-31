@@ -122,3 +122,12 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Se añade consulta periódica sin solapamiento, perfil nativo 11434 y diagnóstico de la URL efectiva en estado degradado; no se cambia el origen automáticamente ni se tocan modelos, volúmenes o tareas.
 - Gates locales: 104 pruebas harness y 11 HTTP Express, build de frontend. El flujo HTTP real por proxy Vite se prueba con una instancia Ollama simulada, primero no disponible y luego recuperada. No es validación de inferencia real.
 - Navegador local no ejecutable (Chromium sin binario): interacción visual del catálogo y disponibilidad del Ollama del usuario pendientes; no avanzar a la v0.8.0 hasta que se comprueben.
+
+## Actualización 0.8.0 (candidato)
+
+- 0.7.1: usuario confirmó catálogo real Qwen3:8b en Windows puerto 11434; se integró el hotfix en GitHub main. Inferencia real no informada. El usuario autorizó continuar.
+- Recipe Engineering: plantilla RBAC 1.0.0 intacta. Receta customers-crud 1.0.0 añade 9 y modifica 6 archivos (15), más 12 precondiciones de integración. Plan, hash, respaldo, rollback ante error y registro persistente separado del estado de tareas.
+- Verificación: 111/111 harness, 12/12 API Express, 15/15 backend NestJS y 12/12 frontend de una copia RBAC realmente modificada; build TypeScript y Vite de ambos frontends. Se reutilizaron dependencias locales de AUTH con mismas versiones, sin instalar nuevas. Total 150 pruebas aprobadas.
+- Runtime Linux: fábrica arrancada y catálogo, proyecto, plan, aplicación y bloqueo repetido comprobados por proxy Vite con Ollama desconectado; asset RecipePanel servido. NestJS 21300/Vite 21301 de copia modificada sirvieron módulo Clientes; acceso sin cookie 401, readiness 503 (MongoDB/Redis ausentes). Pruebas CRUD usaron almacén de prueba inyectado y guard HTTP real.
+- Docker, MongoDB/Redis reales y Windows no disponibles en este entorno; interacción visual no verificada por navegador local faltante. Aplicación en el proyecto del usuario y aceptación Docker pendientes. No se marca receta PASSED automáticamente.
+- Próxima receta propuesta: Equipos (relación con cliente), después Tickets/órdenes de mantenimiento y bitácoras. Cada receta tendrá versión, dependencias, precondiciones y pruebas. No se implementan todavía.

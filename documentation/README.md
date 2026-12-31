@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.7.1
+# Manual de Learn IA Factory 0.8.0
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -25,6 +25,7 @@
 | [Lección 13](lecciones/13-auth.md) | AUTH, sesiones y arranque automático |
 
 | [Lección 14](lecciones/14-rbac.md) | Dashboard, roles, permisos y guard de autorización |
+| [Lección 15](lecciones/15-recipe-engineering.md) | Recetas incrementales, plan, dependencias, respaldo y verificación |
 
 ## Ruta de aprendizaje
 
@@ -44,6 +45,9 @@
 14. Frontend React (0.4.0).
 15. Template Engineering y BASE (0.5.0).
 16. AUTH y arranque conjunto (0.6.0).
-17. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
+17. RBAC (0.7.0).
+18. Recipe Engineering (0.8.0).
+19. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
 
 Los diagramas se incluyen en Mermaid y se renderizan en GitHub; si el visor local no admite Mermaid, las explicaciones y tablas contienen la misma información.
+

@@ -1,5 +1,6 @@
 import React,{useState,useRef} from "react";
 import {api} from "../services/api.js";
+import {RecipePanel} from "./RecipePanel.jsx";
 import {usePolling} from "../hooks/usePolling.js";
 
 export function ProjectPanel(){
@@ -42,5 +43,6 @@ export function ProjectPanel(){
         {projects.length===0?<div className="empty">{inventory.loading?"Consultando proyectos…":"No hay proyectos registrados."}</div>:<div className="project-list">{projects.map(p=><div className="project-item" key={p.name}><div className="task-top"><strong>{p.name}</strong><span className={"badge "+(p.status==="SCAFFOLDED"?"neutral":"warning")}>{p.status==="SCAFFOLDED"?"Copia registrada":"Sin registro"}</span></div><small>{p.version?p.template.toUpperCase()+" "+p.version:"Revisar directorio"}</small><code>{p.path}</code></div>)}</div>}
       </div>
     </div>
+    <RecipePanel projects={projects} inventoryError={inventory.error} refreshProjects={inventory.refresh}/>
   </section>;
 }

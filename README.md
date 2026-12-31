@@ -1,11 +1,11 @@
-# Learn IA Factory — v0.7.1
+# Learn IA Factory — v0.8.0
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
 ## Iniciar API y frontend juntos (0.6.0)
 
 Desde la raíz, ejecuta `npm run dev` o `.\infrastructure\scripts\start-factory.cmd`.
-Instala las dependencias fijadas si faltan, inicia Express en 21000 y Vite en 21001, comprueba HTTP directo y a través del proxy. No detiene procesos ajenos ni modifica Ollama. Ctrl+C finaliza ambos servicios propios.
+Instala las dependencias fijadas si faltan, inicia Express en 21000 y Vite en 21001, comprueba plantillas y recetas por HTTP directo y a través del proxy. No detiene procesos ajenos ni modifica Ollama. Ctrl+C finaliza ambos servicios propios.
 
 Abrir http://127.0.0.1:21001. Los comandos independientes anteriores siguen disponibles.
 
@@ -128,3 +128,11 @@ No se ha asignado una licencia en esta versión. El propietario debe decidirla a
 El panel muestra el origen configurado y el código de error cuando la sonda falla. El catálogo se actualiza cada 15 s tras cada consulta completada, incluso si Ollama se inicia después de la fábrica. No se cambia automáticamente la instancia ni se inicia o descarga ningún modelo. Si hay un inventario vacío, comprobar la carpeta de modelos de esa instancia. La variable OLLAMA_URL sigue teniendo prioridad.
 
 Prueba desde PowerShell: `curl.exe --max-time 5 http://127.0.0.1:20006/api/tags`, en 20007 y en 11434. Guarda el perfil que responda con tus modelos: `npm run ollama:config -- set docker`, `set windows` o `set native`.
+
+## Recetas de desarrollo (0.8.0)
+
+Una plantilla crea un proyecto nuevo; una receta incorpora una funcionalidad a un proyecto existente. En **Proyectos y plantillas → Recetas de desarrollo**, selecciona Gestión de clientes 1.0.0 y un proyecto RBAC 1.0.0. Genera la vista previa, revisa los archivos y aplica solo si no hay conflictos. No se usa Ollama para copiar código repetitivo.
+
+La receta preserva el resto del proyecto, verifica SHA-256, registra respaldo de los originales en `.factory-recipes/tx-.../backup` y no sobrescribe cambios incompatibles ni vuelve a aplicar una receta ya registrada. No modificar archivos simultáneamente desde otro editor/proceso durante la aplicación. Una interrupción puede conservar el bloqueo; no borrarlo sin revisar el journal.
+
+La aplicación confirma integridad de archivos, **no** despliegue ni aceptación funcional de tu proyecto. Después de aplicar, inicia el proyecto con su `start.cmd` para reconstruir imágenes sin eliminar volúmenes; verifica Clientes con el usuario Super Admin. Consulte [lección 15](documentation/lecciones/15-recipe-engineering.md).

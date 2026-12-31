@@ -1,6 +1,6 @@
 {
   "name": "learn-ia-factory",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "description": "Harness educativo para IA local y desarrollo de software",
   "type": "commonjs",
@@ -26,6 +26,7 @@
     "frontend:build": "npm run build --prefix src/frontend",
     "frontend:preview": "npm run preview --prefix src/frontend",
     "template": "node src/examples/template-demo.js",
+    "recipe": "node src/examples/recipe-demo.js",
     "dev": "node src/scripts/start-factory.js",
     "test:compose": "node src/examples/verify-compose.js"
   }

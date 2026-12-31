@@ -23,7 +23,7 @@ async function waitFor(request,id,status) {
 }
 test("HTTP real: salud y listado de modelos",async t=>{
   const {request}=await fixture(t);
-  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.7.1");
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.8.0");
   const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
 });
 test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{
@@ -158,4 +158,20 @@ test("HTTP real: conservar diagnóstico de proveedor caído y recuperar el catá
   assert.equal((await request("/api/health")).status,200);
   assert.deepEqual((await request("/api/models")).body.models,[{name:input.model,size:42}]);
   assert.ok(calls.every(([url])=>url===config.baseUrl));
+});
+
+test("HTTP recetas: catálogo, vista previa, aplicación sin Ollama y conflicto al repetir",async t=>{
+  const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+  const {createTemplateManager}=require("../templates/manager");
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"recipe-api-"));t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const templates=createTemplateManager({workspace:path.join(tmp,"workspace")});
+  const project=templates.create({name:"my-rbac",template:"rbac",version:"1.0.0"});
+  const {request,post}=await fixture(t,{templates,ollama:{health:async()=>{throw Error("No Ollama");},models:async()=>{throw Error("No Ollama");}}});
+  const input={project:project.name,recipe:"customers-crud",version:"1.0.0"};
+  const catalog=await request("/api/recipes");assert.equal(catalog.status,200);assert.equal(catalog.body.recipes[0].id,input.recipe);
+  const plan=await post("/api/recipes/plan",input);assert.equal(plan.status,200);assert.equal(plan.body.status,"READY");
+  const applied=await post("/api/recipes/apply",{...input,planId:plan.body.planId});assert.equal(applied.status,201);assert.equal(applied.body.status,"APPLIED_PENDING_VERIFICATION");
+  assert.ok(fs.existsSync(path.join(project.path,"backend/src/customers/customers.controller.ts")));
+  assert.equal((await post("/api/recipes/apply",{...input,planId:plan.body.planId})).status,409);
+  assert.equal((await post("/api/recipes/plan",{...input,project:"../outside"})).status,400);
 });

@@ -98,3 +98,10 @@ El catálogo publica AUTH 1.0.1 y BASE 1.0.0; reconoce copias AUTH 1.0.0 pero no
 ## RBAC 0.7.0
 
 El catálogo agrega template=rbac, version=1.0.0. Las rutas administrativas pertenecen al proyecto generado /api/admin, no al harness. Consulte la lección 14.
+
+## Recipe Engineering 0.8.0
+
+- GET /api/recipes: catálogo versionado y compatibilidad, sin modificar proyectos.
+- POST /api/recipes/plan: `{project,recipe,version}`. Respuesta con status READY, CONFLICT, APPLIED_PENDING_VERIFICATION o APPLIED_MODIFIED; planId SHA-256, files (CREATE/REPLACE/CONFLICT/APPLIED/MODIFIED) y checks de dependencias.
+- POST /api/recipes/apply: mismo cuerpo más planId de la vista previa. 201 únicamente cuando los archivos se publicaron y sus hashes coinciden; APPLIED_PENDING_VERIFICATION no equivale a PASSED. 409 si plan obsoleto, incompatible, repetido o bloqueado. 500 si integridad inválida, rollback o recuperación incompleta.
+- El cliente nunca suministra código, archivos, comandos ni rutas. Los archivos y precondiciones vienen del catálogo local. No se invoca ningún LLM.
