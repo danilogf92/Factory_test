@@ -9,7 +9,7 @@ const input={type:"text",prompt:"¿Cuánto es 2+2?",expected:"4",model:"qwen2.5-
 async function fixture(t,options={}) {
   const service=options.service||createTaskService({execute:async()=>({status:"PASSED",response:"4"})});
   const ollama=options.ollama||{health:async()=>({ready:true,provider:"windows"}),models:async()=>[{name:input.model,size:42}]};
-  const server=createApp({service,ollama}).listen(0,"127.0.0.1");
+  const server=createApp({service,ollama,templates:options.templates}).listen(0,"127.0.0.1");
   await new Promise((resolve,reject)=>{server.once("listening",resolve);server.once("error",reject);});
   t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
   const base="http://127.0.0.1:"+server.address().port;
@@ -23,7 +23,7 @@ async function waitFor(request,id,status) {
 }
 test("HTTP real: salud y listado de modelos",async t=>{
   const {request}=await fixture(t);
-  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.3.0");
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.6.0");
   const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
 });
 test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{
@@ -96,4 +96,31 @@ test("HTTP extremo a extremo: Express, motor real y adaptador con Ollama HTTP si
   } finally {
     if(previous===undefined)delete process.env.OLLAMA_URL;else process.env.OLLAMA_URL=previous;
   }
+});
+test("HTTP plantilla: catálogo, copia local sin Ollama, inventario y conflicto",async t=>{
+  const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+  const {createTemplateManager}=require("../templates/manager");
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"factory-api-template-"));
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const templates=createTemplateManager({workspace:path.join(tmp,"workspace")});
+  const ollama={health:async()=>{throw Error("No debe consultar Ollama");},models:async()=>{throw Error("No debe consultar Ollama");}};
+  const {request,post}=await fixture(t,{templates,ollama});
+  assert.equal((await request("/api/templates")).body.templates[0].version,"1.0.0");
+  const input={name:"project-api",template:"base",version:"1.0.0"};
+  const created=await post("/api/projects",input);assert.equal(created.status,201);assert.equal(created.body.status,"SCAFFOLDED");
+  assert.equal((await request("/api/projects")).body.projects[0].name,input.name);
+  assert.equal((await post("/api/projects",input)).status,409);
+  assert.equal((await post("/api/projects",{...input,name:"../escape"})).status,400);
+  assert.equal((await request("/api/tasks")).body.tasks.length,0);
+});
+test("HTTP AUTH: selección de catálogo y copia con origen AUTH sin inferencia",async t=>{
+ const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+ const {createTemplateManager}=require("../templates/manager");
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"factory-api-auth-"));
+ t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+ const {request,post}=await fixture(t,{templates:createTemplateManager({workspace:path.join(tmp,"workspace")})});
+ const catalog=await request("/api/templates");assert.deepEqual(catalog.body.templates.map(x=>x.id),["base","auth"]);
+ const result=await post("/api/projects",{name:"project-auth",template:"auth",version:"1.0.0"});
+ assert.equal(result.status,201);assert.equal(result.body.template,"auth");
+ assert.equal((await request("/api/projects")).body.projects[0].template,"auth");
 });

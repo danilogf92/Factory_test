@@ -75,3 +75,28 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - API Express 5.3.0, cola FIFO en memoria y API local. Pruebas: 82 base y 7 HTTP real (89 totales) sobre Linux Node 24.24.0.
 - Gate HTTP extremo a extremo con Ollama HTTP simulado, no inferencia real. Pendiente verificar Express y Ollama/Docker reales del usuario.
 - La próxima etapa 0.4.0 será frontend React, después de confirmar estos laboratorios.
+
+## Actualización 0.4.0
+
+- Cierre de 0.3.0 en Windows confirmado por el usuario: 82/82 base y 7/7 HTTP; API READY, inventario real qwen2.5-coder:7b. Consulta 4 (20,65 s total, 18,55 s carga); receta factorial 2/6 -> 6/6 en dos intentos, usando Ollama nativo y Docker.
+- Nueva interfaz React, sin modificar el comportamiento del motor ni del sandbox. 90 pruebas base (8 nuevas), 7 API HTTP y compilación Vite.
+- Prueba HTTP real mediante proxy Vite, backend y motor con Ollama HTTP simulado. La prueba de renderizado en Chromium no fue posible porque faltaba el ejecutable del navegador en el entorno de entrega. Validación visual en Windows y receta real desde la interfaz pendientes.
+- Próximo: 0.5.0 plantillas BASE NestJS/React; AUTH y RBAC en versiones posteriores.
+
+## Actualización 0.5.0
+
+- Evidencia de 0.4.0 del usuario: prompt 2+2 con esperado 99, dos respuestas 4, RETRY y STOP, estado STALLED visible en React. La receta factorial desde la interfaz todavía no se confirmó por el usuario.
+- Catálogo BASE 1.0.0 con 31 archivos y manifiesto de hashes. API y CLI copian sin inferencia, conservan el origen, impiden sobrescritura y rechazan rutas y versiones arbitrarias. Una copia registrada no está certificada por el harness.
+- 97/97 pruebas base, 8/8 API HTTP; compilación del frontend de la fábrica. Proxy Vite → Express real con Ollama no disponible: creó 31 archivos, devolvió 201, un duplicado devolvió 409 e inventario recuperó la copia.
+- En una copia recién generada: npm ci de backend y frontend con caché, 2/2 pruebas NestJS, 3/3 frontend BASE, compilaciones TypeScript y Vite correctas. Aplicación NestJS y Vite real en 21100/21101: health UP, readiness 503 DEGRADED sin MongoDB/Redis, HTML/TSX servido.
+- YAML Compose analizado y puertos de almacenes privados comprobados estáticamente. Docker, MongoDB/Redis reales y navegador Chromium no disponibles en el entorno de entrega. Pendiente smoke de cuatro contenedores y verificación visual en Windows; no declarar el proyecto listo para producción.
+- Próximo: AUTH solo después de validar la plantilla BASE en el entorno objetivo.
+
+## Actualización 0.6.0
+
+- Archivo aportado por el usuario: Learn_IA_FACTORY(1).rar, versión de origen 0.5.0. Línea base: 97/97 pruebas. Usuario había comunicado que las comprobaciones anteriores funcionaron; no se dispone del log de los cuatro contenedores BASE en este entorno.
+- AUTH 1.0.0: 46 archivos con manifiesto SHA-256. BASE 1.0.0 se conserva byte por byte. Catálogo API/CLI/React permite elegir ambas versiones. Sin inferencia.
+- 99/99 pruebas base del harness y 9/9 pruebas HTTP Express. Proyecto AUTH generado: 7/7 pruebas backend (dos de salud y cinco AUTH) y 7/7 frontend (tres salud y cuatro AUTH). Compilan TypeScript, Vite de AUTH y Vite de la fábrica.
+- Supervisor npm run dev verificado en Linux: API 21000 y Vite 21001, GET catálogo por proxy, POST AUTH 201, duplicado 409. Copia recién creada: NestJS real 21200 y Vite 21201 sirven interfaz y API por proxy; health 200, readiness 503 sin Mongo/Redis, perfil sin sesión 401 y login sin almacén 503. El test HTTP de autenticación usa almacenamiento en memoria.
+- Docker, MongoDB/Redis reales y Windows CMD no disponibles aquí. La persistencia y el smoke del proyecto de cuatro contenedores, visualización en navegador y el arranque CMD Windows se deben verificar en el equipo objetivo. Estado: implementación y regresiones locales verificadas; aceptación Docker/Windows pendiente.
+- Próximo objetivo (después de cerrar estas verificaciones): RBAC 0.7.0. No se declara que AUTH esté listo para producción.

@@ -1,6 +1,6 @@
 {
   "name": "learn-ia-factory",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Harness educativo para IA local y desarrollo de software",
   "type": "commonjs",
@@ -20,6 +20,12 @@
     "api:install": "npm ci --prefix src/api --ignore-scripts --no-audit --no-fund",
     "api:start": "node src/api/server.js",
     "test:api": "node --test src/api/http.check.cjs",
-    "api:demo": "node src/examples/api-demo.js"
+    "api:demo": "node src/examples/api-demo.js",
+    "frontend:install": "npm ci --prefix src/frontend --ignore-scripts --no-audit --no-fund",
+    "frontend:start": "npm run dev --prefix src/frontend",
+    "frontend:build": "npm run build --prefix src/frontend",
+    "frontend:preview": "npm run preview --prefix src/frontend",
+    "template": "node src/examples/template-demo.js",
+    "dev": "node src/scripts/start-factory.js"
   }
 }

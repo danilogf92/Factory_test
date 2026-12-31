@@ -17,3 +17,10 @@
 /.ollama.local.json.*.tmp
 
 /src/api/node_modules/
+
+/src/frontend/node_modules/
+/src/frontend/dist/
+
+# No versionar dependencias ni builds del catálogo
+/src/templates/**/node_modules/
+/src/templates/**/dist/

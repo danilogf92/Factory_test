@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.3.0
+# Manual de Learn IA Factory 0.6.0
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -18,6 +18,12 @@
 
 | [Lección 10](lecciones/10-api-express.md) | API Express, controllers, servicios y cola asíncrona |
 
+| [Lección 11](lecciones/11-frontend-react.md) | React, polling, proxy local y verificación visual |
+
+| [Lección 12](lecciones/12-template-engineering.md) | Catálogo, copia determinista, proyectos NestJS/React y Docker |
+
+| [Lección 13](lecciones/13-auth.md) | AUTH, sesiones y arranque automático |
+
 ## Ruta de aprendizaje
 
 1. LLM Adapter, API Ollama y presupuesto de tokens.
@@ -33,6 +39,9 @@
 11. Configuración de proveedores y métricas comparativas (0.1.2).
 12. Docker Runners y aislamiento (0.2.0).
 13. API REST y cola asíncrona (0.3.0).
-14. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
+14. Frontend React (0.4.0).
+15. Template Engineering y BASE (0.5.0).
+16. AUTH y arranque conjunto (0.6.0).
+17. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
 
 Los diagramas se incluyen en Mermaid y se renderizan en GitHub; si el visor local no admite Mermaid, las explicaciones y tablas contienen la misma información.

@@ -1,6 +1,6 @@
 const express=require("express");
 const {taskController}=require("../controllers/task-controller");
-function createRoutes(service,ollama,version) {
+function createRoutes(service,ollama,version,templates) {
   const router=express.Router();
   const tasks=taskController(service);
   router.get("/health",async(req,res)=>{
@@ -13,6 +13,9 @@ function createRoutes(service,ollama,version) {
   router.get("/tasks/:id",tasks.get);
   router.post("/tasks/:id/execute",tasks.execute);
   router.post("/queue/resume",tasks.resume);
+  router.get("/templates",(req,res)=>res.json({templates:templates.catalog()}));
+  router.get("/projects",(req,res)=>res.json({projects:templates.list()}));
+  router.post("/projects",(req,res)=>res.status(201).json(templates.create(req.body)));
   return router;
 }
 module.exports={createRoutes};

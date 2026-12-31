@@ -97,3 +97,13 @@ Los contenedores son temporales; no hay servidor adicional. infrastructure/scrip
 ## 0.3.0: primera dependencia npm
 
 El RAR no incorpora node_modules. Ejecutar npm run api:install (npm ci en src/api), luego npm run test:api y npm run api:start. Commit del lockfile src/api/package-lock.json, no node_modules. API 21000 local; comprobar tareas antes de cerrar la terminal.
+
+
+## Frontend 0.4.0
+
+Para 0.4.0 detener Express después de finalizar trabajos, actualizar, instalar frontend:install, reiniciar API y abrir frontend:start en otra terminal. Ollama y Docker permanecen disponibles. Ver [instalación](lecciones/11-frontend-react.md).
+
+
+## Template Engineering 0.5.0
+
+La v0.5.0 mantiene el RAR incremental. Detener API y Vite tras concluir tareas; los proyectos generados no son parte de la actualización y permanecen en workspace/projects. Ver [operación](lecciones/12-template-engineering.md).

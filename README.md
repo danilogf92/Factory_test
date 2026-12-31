@@ -1,6 +1,13 @@
-# Learn IA Factory — v0.3.0
+# Learn IA Factory — v0.6.0
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
+
+## Iniciar API y frontend juntos (0.6.0)
+
+Desde la raíz, ejecuta `npm run dev` o `.\infrastructure\scripts\start-factory.cmd`.
+Instala las dependencias fijadas si faltan, inicia Express en 21000 y Vite en 21001, comprueba HTTP directo y a través del proxy. No detiene procesos ajenos ni modifica Ollama. Ctrl+C finaliza ambos servicios propios.
+
+Abrir http://127.0.0.1:21001. Los comandos independientes anteriores siguen disponibles.
 
 ## Inicio rápido
 
@@ -46,6 +53,42 @@ npm run api:start
 ```
 
 Desde otra terminal: `npm run api:demo` o `npm run api:demo -- --factorial`. API en 127.0.0.1:21000; tareas en memoria, sin autenticación ni acceso remoto.
+
+## Frontend React (0.4.0)
+
+Con la API Express iniciada y Ollama accesible, en otra terminal:
+
+```powershell
+npm run frontend:install
+npm run frontend:build
+npm run frontend:start
+```
+
+Abrir http://127.0.0.1:21001. Consulta, reparación factorial, cola e historial de intentos. [Lección 11: React, observabilidad y control](documentation/lecciones/11-frontend-react.md).
+
+## Plantillas y proyectos (0.5.0)
+
+Desde el frontend en 21001, sección Proyectos y plantillas, o mediante CLI:
+
+```powershell
+npm run template -- list
+npm run template -- create maintenance-base
+npm run template -- projects
+```
+
+Copia determinista BASE 1.0.0 a workspace/projects/maintenance-base. No instala dependencias ni inicia Docker. Sigue el README de la copia para comprobar NestJS, React, MongoDB y Redis. [Lección 12: Template Engineering](documentation/lecciones/12-template-engineering.md).
+
+## Plantilla AUTH (0.6.0)
+
+En **Proyectos y plantillas**, elige **AUTH 1.0.0**, introduce un nombre nuevo y crea el proyecto. Alternativa:
+
+```powershell
+npm run template -- create maintenance-auth auth
+```
+
+En la copia generada, `start.cmd` inicia los cuatro contenedores con Docker Desktop. Abre http://127.0.0.1:21201. Registra una cuenta y comprueba login, perfil y logout. La copia no se inicia automáticamente desde el catálogo: debe confirmar la creación de contenedores con el script del proyecto, y SCAFFOLDED significa copia, no ejecución verificada. La plantilla BASE permanece intacta.
+
+- [Lección 13: AUTH](documentation/lecciones/13-auth.md).
 
 ## Actualizaciones
 

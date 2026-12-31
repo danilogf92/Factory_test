@@ -1,5 +1,30 @@
 # Historial de versiones
 
+## 0.6.0 — AUTH y arranque conjunto
+
+- Catálogo AUTH 1.0.0 independiente, selección desde CLI, API y React. BASE 1.0.0 preservada.
+- Registro, inicio de sesión, perfil privado, cierre y revocación; MongoDB, contraseña scrypt, cookie HttpOnly, SameSite y expiración.
+- Un comando npm run dev inicia y verifica API + frontend; start.cmd del proyecto AUTH levanta Docker con sus propios puertos.
+- Pruebas de catálogo, HTTP, criptografía, frontend, expiración y revocación, además de smoke local Docker para el usuario.
+- No se añade RBAC, recuperación de correo ni despliegue productivo.
+
+
+## 0.5.0 — Template Engineering
+
+- Catálogo BASE 1.0.0 (31 archivos): NestJS, React, TypeScript, MongoDB, Redis y Compose con puertos locales.
+- Manifiesto SHA-256, copia exclusiva sin LLM, registro de origen, inventario persistente y rechazo de rutas/duplicados.
+- API local y panel de proyectos de React; CLI alternativo. El motor, la cola y el runner siguen sin cambios.
+- 7 pruebas base nuevas, 1 HTTP nueva, 2 de NestJS y 3 de frontend BASE; documentación en español.
+- Docker del proyecto y visualización Windows pendientes de verificación. BASE no contiene autenticación ni RBAC; entorno Docker solo local.
+
+## 0.4.0 — Frontend React y observabilidad
+
+- Centro de ejecución local en 21001, React y Vite con dependencias fijadas.
+- Salud, modelos, cola, consulta textual, receta factorial, historial, evidencias y métricas.
+- Polling con cancelación de lecturas y sin reintentos de mutaciones inciertas. Proxy de mismo origen con política local conservada.
+- 8 nuevas pruebas base; sin cambios al motor ni al runner. Documentación y laboratorio en español.
+- No hay persistencia de tareas, autenticación, acceso remoto ni generación de proyectos todavía.
+
 ## 0.3.0 — API REST y cola asíncrona
 
 - Express 5.3.0 en src/api con lockfile y comandos de instalación y arranque local.

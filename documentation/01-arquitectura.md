@@ -108,3 +108,13 @@ El adaptador Ollama solo genera; el runner administra el ciclo de vida del conte
 ## 0.3.0: capa HTTP
 
 Express en loopback 21000 expone el motor existente a través de rutas, controladores y un servicio de tareas. La cola serializa ejecuciones dentro del proceso. Véase lección 10.
+
+
+## Frontend 0.4.0
+
+La v0.4.0 incorpora React como cliente de Express mediante proxy Vite local. El motor continúa siendo autoridad de estados y decisiones; consulta el [diagrama y secuencia](lecciones/11-frontend-react.md).
+
+
+## Template Engineering 0.5.0
+
+La v0.5.0 añade Template Manager fuera del bucle del modelo. El catálogo permanece en src/templates y la copia en workspace/projects. Ver [secuencia](lecciones/12-template-engineering.md).

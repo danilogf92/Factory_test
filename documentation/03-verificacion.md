@@ -70,3 +70,13 @@ El código de salida debe coincidir con el estado Docker. Un error de entorno o 
 ## 0.3.0: gate HTTP
 
 Tras npm run api:install, ejecutar node --test (82) y npm run test:api (7). El segundo abre puertos loopback temporales y prueba HTTP real. La prueba integrada utiliza Ollama simulado; el usuario ejecuta api:demo y api:demo -- --factorial para comprobar inferencia y Docker reales.
+
+
+## Frontend 0.4.0
+
+En 0.4.0: node --test (90 pruebas), npm run test:api (7), npm run frontend:build y los cuatro laboratorios de [la lección 11](lecciones/11-frontend-react.md). La compilación sola no demuestra aceptación funcional.
+
+
+## Template Engineering 0.5.0
+
+La copia no equivale a éxito de build. Verificar contratos, hashes, rechazo de duplicados, compilación y smoke Docker real de cada proyecto mediante [laboratorio](lecciones/12-template-engineering.md).

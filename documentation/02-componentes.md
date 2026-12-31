@@ -86,3 +86,13 @@ Los archivos src/sandbox/resource-limits.js e isolation-policy.js declaran restr
 ## 0.3.0: archivos API
 
 server.js arranca Express; app.js instala middleware y rutas; controllers traducen HTTP, services validan y administran cola. Ollama-service consulta salud y catálogo sin alterar el adaptador existente. Véase tabla de archivos de la lección 10.
+
+
+## Frontend 0.4.0
+
+En 0.4.0 se agrega src/frontend: App, componentes, hook de polling y servicios HTTP/contrato visual. Ver [mapa de carpetas y responsabilidades](lecciones/11-frontend-react.md).
+
+
+## Template Engineering 0.5.0
+
+Se añaden src/templates/manager.js, catálogo BASE 1.0.0, src/examples/template-demo.js, rutas HTTP de proyectos y ProjectPanel.jsx. Ver [desglose](lecciones/12-template-engineering.md).

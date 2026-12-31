@@ -76,3 +76,17 @@ Conserva passed, exitCode, durationMs, stdout, stderr y report. Añade status (P
 ## 0.3.0: ejecución REST
 
 POST /api/tasks crea un UUID PENDING (201), POST /api/tasks/:id/execute encola (202), GET /api/tasks/:id consulta el estado. Estados terminales PASSED/FAILED/STALLED/BLOCKED. La cola pausa ante BLOCKED; resume no vuelve a ejecutar tareas terminales. Detalles en lección 10.
+
+
+## Frontend 0.4.0
+
+El frontend 0.4.0 usa los contratos HTTP existentes: 201 PENDING, 202 QUEUED, estados por GET, 409 duplicado. No reintenta automáticamente POST ni envía comandos o rutas de sandbox. Ver [lección 11](lecciones/11-frontend-react.md).
+
+
+## Template Engineering 0.5.0
+
+Endpoints GET /api/templates, GET /api/projects, POST /api/projects con name/template/version. 201 SCAFFOLDED, 400 INVALID_PROJECT, 409 PROJECT_EXISTS, 500 TEMPLATE_INVALID o COPY_INCOMPLETE. SCAFFOLDED es evidencia de copia, no de pruebas. Ver [contrato](lecciones/12-template-engineering.md).
+
+## Template Engineering y AUTH 0.6.0
+
+El mismo POST /api/projects admite template=base o auth con version=1.0.0. La copia mantiene la identidad elegida en factory-project.json. Los endpoints AUTH pertenecen al proyecto generado, no a la API del harness. Consulte la lección 13.

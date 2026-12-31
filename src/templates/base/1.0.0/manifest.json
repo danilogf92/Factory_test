@@ -1,0 +1,130 @@
+{
+  "id": "base",
+  "version": "1.0.0",
+  "files": [
+    {
+      "source": "README.md",
+      "sha256": "a9cd3ae56e2deae3585f7b320ed09e0a6d6cc99e4e720f84a327a8cec6c3bb9f"
+    },
+    {
+      "source": "backend/Dockerfile",
+      "sha256": "61225146c486d6997268cc6d05de0760a2928a4ac11e0bdfd401859ab7fe23da"
+    },
+    {
+      "source": "backend/dockerignore.template",
+      "sha256": "3ea63e4d8c6b493b15364830c7c19d6b9d10c2e402f7a65a729b4eda576d3026"
+    },
+    {
+      "source": "backend/health.check.cjs",
+      "sha256": "7cf368b1b42c2ecbe76260e5cbadaa1e6a47c7ec9fcb951a2fb32fa93012a408"
+    },
+    {
+      "source": "backend/package-lock.json",
+      "sha256": "af29e62129d67a9fb6e99006d89bbc6ecb7ab472223d3a6720f5aac64eb6faac"
+    },
+    {
+      "source": "backend/package.json",
+      "sha256": "54786fcc682aac8e7ae638634f75ebd5c29b5227526981d6ea05d4c4da7963c7"
+    },
+    {
+      "source": "backend/src/app.module.ts",
+      "sha256": "c1e0f3b4dec778ba84a9b7df54ac6d3235947b033692443304f3615353a32117"
+    },
+    {
+      "source": "backend/src/health/health.controller.ts",
+      "sha256": "f6b39c7ec3ec55a4c7751a6da104d69d9b410ee04079fbfe9430f7542e9a20c5"
+    },
+    {
+      "source": "backend/src/health/health.module.ts",
+      "sha256": "a8800ff7d2c35b74bd3c480e979156421643cd9e390d25d2238c625ff83bace0"
+    },
+    {
+      "source": "backend/src/health/health.service.ts",
+      "sha256": "53ad2c3026d5b27fc5277febeffd1c135254109dfa373649fc7c4fe8e1352e18"
+    },
+    {
+      "source": "backend/src/main.ts",
+      "sha256": "860f369acb480360f0f3d09af4d01d5f4834c6a49656e7f2b941ef7da4a256fb"
+    },
+    {
+      "source": "backend/tsconfig.json",
+      "sha256": "c1d83f1ffb307bbd701399a6b5204c639871eb02c1382c09c06bf66881ff5f84"
+    },
+    {
+      "source": "documentation/arquitectura.md",
+      "sha256": "aa746c965c6dfdbad00e9484c6f21b79d2e80b36c90ece7d25631292ffd5db4e"
+    },
+    {
+      "source": "env.development.example",
+      "sha256": "23f3f6b95d460c2147b0e6ea83141ad20350fd6ed253d82d71c94ae3787bb3d5"
+    },
+    {
+      "source": "env.production.example",
+      "sha256": "8260bff145e442e8f5e35ee2e1542df1b4970cddb56f4f7c07c444bb7a0110a8"
+    },
+    {
+      "source": "env.test.example",
+      "sha256": "15e9f90ecacda9ead2b133643825f97adecea93b632677145eb3ca1881f64092"
+    },
+    {
+      "source": "frontend/Dockerfile",
+      "sha256": "d5d2afd5b40e29004175221c6b9dcbf9cffc41b4aaeeecf26641dae418730c26"
+    },
+    {
+      "source": "frontend/dockerignore.template",
+      "sha256": "3ea63e4d8c6b493b15364830c7c19d6b9d10c2e402f7a65a729b4eda576d3026"
+    },
+    {
+      "source": "frontend/health.check.mjs",
+      "sha256": "b7eecb96b82ca6fc66ec58537b9e9ce4273c692899dea990fdf787a37085f581"
+    },
+    {
+      "source": "frontend/index.html",
+      "sha256": "1440b21c71cdcb0fd62f105db5a86bb106dbdd0314648275b681acd757c25240"
+    },
+    {
+      "source": "frontend/nginx.conf",
+      "sha256": "7ca9958e263754f956f0a1225c14623475ed157de8e627ba9baab7268b522f64"
+    },
+    {
+      "source": "frontend/package-lock.json",
+      "sha256": "41f75ad3880026600ab96b7d041029028f9dca90835a1af808bf56300a201aff"
+    },
+    {
+      "source": "frontend/package.json",
+      "sha256": "b88f148c56dd2f6e8a6665b903d9849c4cef51cd6601e8fba0ac1a846952b133"
+    },
+    {
+      "source": "frontend/src/health.d.mts",
+      "sha256": "17b778adca6c0fbf75d51b0b14ccd75ca4491c88796cab9fa934944260ab21a5"
+    },
+    {
+      "source": "frontend/src/health.mjs",
+      "sha256": "9d806fc2e88568d8baf7b612bf02131f8c859997d31a2654a10a3c748642445b"
+    },
+    {
+      "source": "frontend/src/main.tsx",
+      "sha256": "bf0e482decec61d64d21d1ada0237508070f5bb51c157b0a90e297a78fa6b7a9"
+    },
+    {
+      "source": "frontend/src/styles.css",
+      "sha256": "0007574db203bc7c9cb0bd16842242cb9fd5d04e2960d45dc5420d6da5c0fa72"
+    },
+    {
+      "source": "frontend/tsconfig.json",
+      "sha256": "52d0b778c831ec7bd1684f298196358cea694eb0d9c03f643805dae415ab9976"
+    },
+    {
+      "source": "frontend/vite.config.ts",
+      "sha256": "4ff8dbfd53404aa856888578fd084a266d19f3b3ab40eeb16c17337fb2d7a77a"
+    },
+    {
+      "source": "gitignore.template",
+      "sha256": "d7a9944f091730ff093b57f88449e69eb26cd4ae71679c910df2f392eec348a9"
+    },
+    {
+      "source": "infrastructure/compose.yml",
+      "sha256": "5cc1dacb7102212a2d6be044cac7ba056c0a6d7bac97e48e52cc6a14f34e1112"
+    }
+  ]
+}
