@@ -100,3 +100,10 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Supervisor npm run dev verificado en Linux: API 21000 y Vite 21001, GET catálogo por proxy, POST AUTH 201, duplicado 409. Copia recién creada: NestJS real 21200 y Vite 21201 sirven interfaz y API por proxy; health 200, readiness 503 sin Mongo/Redis, perfil sin sesión 401 y login sin almacén 503. El test HTTP de autenticación usa almacenamiento en memoria.
 - Docker, MongoDB/Redis reales y Windows CMD no disponibles aquí. La persistencia y el smoke del proyecto de cuatro contenedores, visualización en navegador y el arranque CMD Windows se deben verificar en el equipo objetivo. Estado: implementación y regresiones locales verificadas; aceptación Docker/Windows pendiente.
 - Próximo objetivo (después de cerrar estas verificaciones): RBAC 0.7.0. No se declara que AUTH esté listo para producción.
+
+## Actualización 0.6.1
+
+- Fallo confirmado por el usuario: Compose rechazó YAML línea 28. Reproducido con PyYAML en la fuente AUTH 1.0.0; causa: duplicación accidental de AUTH_COOKIE_SECURE. No era un problema de Docker.
+- AUTH 1.0.1 corregida; catálogo no permite nuevas copias 1.0.0, pero inventario reconoce las copias antiguas. Comando repair-auth modifica solo el bloque conocido, conserva respaldo y origen.
+- PyYAML valida sintaxis de la nueva plantilla; gate test:compose usa el parser real de Docker cuando está disponible. Docker en Windows todavía pendiente.
+- Verificado tras cerrar el hotfix: 102/102 harness, 9/9 API, compilación del frontend, catálogo AUTH 1.0.1 por proxy y nueva copia HTTP 201 con YAML válido. `npm run test:compose` devuelve ENOENT en el entorno sin Docker; gate Docker/Windows pendiente.

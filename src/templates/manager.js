@@ -1,12 +1,12 @@
 // Copia determinista. El modelo no decide destinos, contenido ni comandos.
 const fs = require("node:fs");
 const path = require("node:path");
-const { createHash } = require("node:crypto");
+const { createHash, randomUUID } = require("node:crypto");
 
 const ROOT = path.resolve(__dirname, "../../workspace");
 const CATALOG = [
   {id:"base",version:"1.0.0",name:"BASE",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"Estructura inicial con salud y readiness; sin autenticación ni permisos."},
-  {id:"auth",version:"1.0.0",name:"AUTH",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"BASE + registro, inicio/cierre de sesión y perfil protegido; sin roles ni permisos."}
+  {id:"auth",version:"1.0.1",name:"AUTH",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"BASE + registro, inicio/cierre de sesión y perfil protegido; sin roles ni permisos."}
 ];
 const SHA = data => createHash("sha256").update(data).digest("hex");
 const RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i;
@@ -83,7 +83,7 @@ function createTemplateManager({workspace=ROOT, templateDir}={}) {
         if(fs.statSync(marker).size>128*1024)throw Error("Registro excesivo");
         record=JSON.parse(fs.readFileSync(marker,"utf8"));
       }catch{}
-      const known=record?.name===d.name&&Boolean(find(record?.template,record?.version))&&record?.status==="SCAFFOLDED";
+      const known=record?.name===d.name&&(Boolean(find(record?.template,record?.version))||(record?.template==="auth"&&record?.version==="1.0.0"))&&record?.status==="SCAFFOLDED";
       return {name:d.name,status:known?"SCAFFOLDED":"UNREGISTERED",template:known?record.template:null,version:known?record.version:null,path:dest};
     }).sort((a,b)=>a.name.localeCompare(b.name));
   }
@@ -109,6 +109,32 @@ function createTemplateManager({workspace=ROOT, templateDir}={}) {
       throw new TemplateError(500,"COPY_INCOMPLETE","Copia incompleta; se conservó el directorio para revisión. No reintentar sobre él.");
     }
   }
-  return {catalog,list,create};
+  // Narrow migration for the known 0.6.0 Compose defect. Never regenerates a project.
+  function repairAuth(name){
+    if(!validName(name))throw new TemplateError(400,"INVALID_PROJECT","Nombre de proyecto inválido.");
+    const project=list().find(p=>p.name===name);
+    if(!project||project.template!=="auth"||project.status!=="SCAFFOLDED")throw new TemplateError(409,"REPAIR_UNAVAILABLE","No es una copia AUTH registrada.");
+    const target=existingRegular(project.path,"infrastructure/compose.yml");
+    const bytes=fs.readFileSync(target),text=bytes.toString("utf8");
+    if(!Buffer.from(text).equals(bytes))throw new TemplateError(409,"REPAIR_UNAVAILABLE","Compose no es UTF-8; no se modificó.");
+    const fixed='      AUTH_COOKIE_SECURE: "${AUTH_COOKIE_SECURE:-false}"';
+    const bad='      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_NAMESPACE: "${BACKEND_PORT:-21200}"';
+    const tail='      AUTH_COOKIE_SECURE:-false}';
+    const lines=text.split(/(\r?\n)/);
+    const positions=lines.flatMap((line,i)=>line===bad&&lines[i+2]===tail?[i]:[]);
+    if(positions.length===0&&lines.filter(line=>line===fixed).length===1)return {name,status:"ALREADY_FIXED"};
+    if(project.version!=="1.0.0"||positions.length!==1||lines.filter(line=>line===bad).length!==1||lines.includes(fixed))throw new TemplateError(409,"REPAIR_UNAVAILABLE","No coincide con el fallo conocido; no se modificó.");
+    lines.splice(positions[0],3,fixed);
+    const backup=target+".v0.6.0.bak";
+    const temp=target+"."+randomUUID()+".tmp";
+    const mode=fs.statSync(target).mode;
+    fs.writeFileSync(backup,bytes,{flag:"wx",mode});
+    try {
+      fs.writeFileSync(temp,lines.join(""),{flag:"wx",mode});
+      fs.renameSync(temp,target);
+    }finally{fs.rmSync(temp,{force:true});}
+    return {name,status:"REPAIRED",backup};
+  }
+  return {catalog,list,create,repairAuth};
 }
 module.exports={createTemplateManager,TemplateError,validName};

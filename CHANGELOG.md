@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 0.6.1 — Hotfix de Docker Compose
+
+- Reproducido y corregido el bloque YAML de AUTH_COOKIE_SECURE. AUTH 1.0.1 sustituye a la versión defectuosa en el catálogo.
+- Reparación idempotente de copias AUTH 1.0.0, con respaldo y sin regenerar ni borrar datos.
+- Gate de regresión del bloque y comando npm run test:compose para validar sintaxis con Docker Compose real antes de desplegar.
+
+
 ## 0.6.0 — AUTH y arranque conjunto
 
 - Catálogo AUTH 1.0.0 independiente, selección desde CLI, API y React. BASE 1.0.0 preservada.

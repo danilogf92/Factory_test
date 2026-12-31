@@ -90,3 +90,7 @@ Endpoints GET /api/templates, GET /api/projects, POST /api/projects con name/tem
 ## Template Engineering y AUTH 0.6.0
 
 El mismo POST /api/projects admite template=base o auth con version=1.0.0. La copia mantiene la identidad elegida en factory-project.json. Los endpoints AUTH pertenecen al proyecto generado, no a la API del harness. Consulte la lección 13.
+
+## Hotfix 0.6.1
+
+El catálogo publica AUTH 1.0.1 y BASE 1.0.0; reconoce copias AUTH 1.0.0 pero no permite copiarlas de nuevo.

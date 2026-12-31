@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.6.0
+# Manual de Learn IA Factory 0.6.1
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 

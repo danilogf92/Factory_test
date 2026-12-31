@@ -61,7 +61,7 @@ async function main(){
   if(stopping)return;
   const verifyCatalog=async response=>{
     const data=await response.json();
-    return Array.isArray(data.templates)&&data.templates.some(t=>t.id==="auth"&&t.version==="1.0.0");
+    return Array.isArray(data.templates)&&data.templates.some(t=>t.id==="auth"&&t.version==="1.0.1");
   };
   void start(["server.js"],apiDir,true);
   await ready("http://127.0.0.1:"+api+"/api/templates",verifyCatalog,Date.now()+15000);

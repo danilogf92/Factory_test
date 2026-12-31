@@ -1,6 +1,6 @@
 # Lección 13 — AUTH y arranque de servicios (0.6.0)
 
-**Objetivo educativo:** reemplazar generación repetida de autenticación por una plantilla versionada, sin solicitar a un modelo un sistema de seguridad de cero. AUTH 1.0.0 es una copia independiente de BASE 1.0.0; nunca modifica los proyectos existentes.
+**Objetivo educativo:** reemplazar generación repetida de autenticación por una plantilla versionada, sin solicitar a un modelo un sistema de seguridad de cero. AUTH 1.0.1 (hotfix de Compose) es una copia independiente de BASE 1.0.0; nunca modifica los proyectos existentes.
 
 ## Flujo del harness
 
@@ -10,7 +10,7 @@ flowchart LR
   F --> A[Express 21000]
   A --> T[Template Manager]
   T --> B[BASE 1.0.0]
-  T --> C[AUTH 1.0.0]
+  T --> C[AUTH 1.0.1]
   C --> P[Proyecto nuevo con hashes]
   P --> D[start.cmd: Docker Compose]
   D --> Q[Pruebas HTTP reales]
@@ -55,7 +55,7 @@ sequenceDiagram
 ## Laboratorio
 
 1. Conserva tu v0.5.0, termina trabajos en curso y cierra los procesos Express/Vite anteriores. Aplica el RAR de actualización con cmd/update.cmd.
-2. Ejecuta npm run dev. Abre 21001, elige AUTH 1.0.0 y crea maintenance-auth. Comprueba el inventario y factory-project.json. También puedes usar npm run template -- create maintenance-auth auth, sin necesidad de UI.
+2. Ejecuta npm run dev. Abre 21001, elige AUTH 1.0.1 y crea maintenance-auth. Comprueba el inventario y factory-project.json. También puedes usar npm run template -- create maintenance-auth auth, sin necesidad de UI.
 3. En workspace/projects/maintenance-auth ejecuta start.cmd (Docker Desktop iniciado), abre 21201 y sigue el README generado.
 4. Comprueba cuenta nueva, error de contraseña, perfil tras recarga, logout y rechazo de acceso. Ejecuta npm run test:live --prefix backend desde la copia, preferiblemente en ambiente test (ver su README). El smoke crea una cuenta sin eliminar datos.
 5. Intenta repetir el nombre del proyecto; espera 409 y archivos intactos.

@@ -23,7 +23,7 @@ async function waitFor(request,id,status) {
 }
 test("HTTP real: salud y listado de modelos",async t=>{
   const {request}=await fixture(t);
-  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.6.0");
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.6.1");
   const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
 });
 test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{
@@ -120,7 +120,7 @@ test("HTTP AUTH: selección de catálogo y copia con origen AUTH sin inferencia"
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
  const {request,post}=await fixture(t,{templates:createTemplateManager({workspace:path.join(tmp,"workspace")})});
  const catalog=await request("/api/templates");assert.deepEqual(catalog.body.templates.map(x=>x.id),["base","auth"]);
- const result=await post("/api/projects",{name:"project-auth",template:"auth",version:"1.0.0"});
+ const result=await post("/api/projects",{name:"project-auth",template:"auth",version:"1.0.1"});
  assert.equal(result.status,201);assert.equal(result.body.template,"auth");
  assert.equal((await request("/api/projects")).body.projects[0].template,"auth");
 });

@@ -1,4 +1,4 @@
-# Learn IA Factory — v0.6.0
+# Learn IA Factory — v0.6.1
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
@@ -80,7 +80,7 @@ Copia determinista BASE 1.0.0 a workspace/projects/maintenance-base. No instala 
 
 ## Plantilla AUTH (0.6.0)
 
-En **Proyectos y plantillas**, elige **AUTH 1.0.0**, introduce un nombre nuevo y crea el proyecto. Alternativa:
+En **Proyectos y plantillas**, elige **AUTH 1.0.1**, introduce un nombre nuevo y crea el proyecto. Alternativa:
 
 ```powershell
 npm run template -- create maintenance-auth auth
@@ -89,6 +89,17 @@ npm run template -- create maintenance-auth auth
 En la copia generada, `start.cmd` inicia los cuatro contenedores con Docker Desktop. Abre http://127.0.0.1:21201. Registra una cuenta y comprueba login, perfil y logout. La copia no se inicia automáticamente desde el catálogo: debe confirmar la creación de contenedores con el script del proyecto, y SCAFFOLDED significa copia, no ejecución verificada. La plantilla BASE permanece intacta.
 
 - [Lección 13: AUTH](documentation/lecciones/13-auth.md).
+
+## Corrección de Compose (0.6.1)
+
+AUTH 1.0.0 contenía una línea YAML inválida. Las copias nuevas usan AUTH 1.0.1. Para reparar una copia existente sin regenerar ni borrar datos, desde la raíz:
+
+```powershell
+npm run template -- repair-auth maintenance-auth
+npm run test:compose
+```
+
+El comando de reparación sustituye exclusivamente el bloque defectuoso conocido y guarda el Compose original como compose.yml.v0.6.0.bak. Si ya está corregido, no escribe. La identidad de copia original se conserva. `test:compose` usa Docker Compose config --quiet para validar plantillas en copias temporales sin levantar servicios.
 
 ## Actualizaciones
 
