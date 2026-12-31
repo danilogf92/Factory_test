@@ -70,3 +70,11 @@ loop.js recibe un tercer argumento opcional executor, que por defecto es execute
 - src/llm/infrastructure-error.js: error tipado y clasificación de transporte.
 - src/examples/ollama-health-demo.js: HEAD / y, opcionalmente, inferencia mínima.
 - El lazo textual y reparación pueden quedar BLOCKED; el candidato y reporte de incidente se conservan.
+
+## Archivos nuevos en 0.1.2
+
+- `src/config/ollama-provider.js`: perfiles, validación y resolución del origen; persistencia local por escritura temporal y reemplazo.
+- `src/examples/ollama-config.js`: selección de perfil y visualización de la configuración efectiva.
+- `src/examples/ollama-benchmark.js`: dos consultas secuenciales con criterio de aceptación y métricas.
+- `src/scripts/start-ollama-windows.ps1`: arranque opcional del servidor nativo ya disponible, sin modificar Docker.
+- `tests/ollama-provider.test.js`: pruebas del nuevo contrato y del alcance permitido del actualizador.

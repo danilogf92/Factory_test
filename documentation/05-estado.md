@@ -43,3 +43,12 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Recuperación acotada de HEAD, deadline de POST, error tipado, BLOCKED y archivo incident.json. No reenviar un POST interrumpido sin conocer su estado.
 - Causa raíz real del fetch failed en Ollama compartido aún pendiente. No se verificó Ollama ni Docker ni CMD en Windows desde este entorno.
 - Roadmap acordado: 0.2.0 Docker y runners; 0.3.0 API Express del harness; 0.4.0 frontend React; 0.5.0 gestor de plantillas BASE NestJS/React; 0.6.0 AUTH; 0.7.0 RBAC; 0.8.0 generación incremental; 0.9.0 agentes; 1.0.0 fábrica. Las plantillas se copian sin LLM y se versionan independientemente.
+
+
+## Actualización 0.1.2
+
+- Proveedor configurable; Docker permanece como predeterminado, Windows como selección persistente opcional. Una URL de entorno explícita prevalece.
+- Diagnóstico y benchmark secuencial con aceptación semántica mínima; no se amplían los timeouts.
+- Pruebas previstas y verificadas al empaquetar: 53/53 (42 anteriores + 11 nuevas) en Node.js 24.24.0 Linux.
+- La inferencia Windows real, el lanzador PowerShell y la reparación completa quedan pendientes de ejecutar por el usuario. Los logs previos apoyan que la carga nativa funciona, pero no sustituyen la verificación de esta versión.
+- La política de despliegue prepara infraestructura versionada, sin contener todavía servicios nuevos. Próxima etapa 0.2.0: runners Docker; luego API Express y frontend React. Los proyectos generados usarán las tres plantillas NestJS/React BASE, AUTH y RBAC.

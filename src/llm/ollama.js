@@ -1,11 +1,11 @@
 const { InfrastructureError, classifyTransport } = require("./infrastructure-error");
 
-const DEFAULT_URL = "http://127.0.0.1:20006";
+const { resolveProvider, validateUrl } = require("../config/ollama-provider");
 const dormir = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // Inyección de dependencias: podemos sustituir fetch y la espera en las pruebas.
 function createOllamaClient({
-  baseUrl = process.env.OLLAMA_URL || DEFAULT_URL,
+  baseUrl = resolveProvider().baseUrl,
   request = globalThis.fetch,
   wait = dormir,
   healthTimeoutMs = 3000,
@@ -13,11 +13,7 @@ function createOllamaClient({
   healthAttempts = 3,
   backoffMs = 250,
 } = {}) {
-  const url = new URL(baseUrl);
-  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password ||
-      url.search || url.hash || (url.pathname !== "/" && url.pathname !== "")) {
-    throw new TypeError("OLLAMA_URL debe ser una URL HTTP(S) sin credenciales, ruta ni parámetros.");
-  }
+  const url = new URL(validateUrl(baseUrl));
   if (![healthTimeoutMs, generationTimeoutMs].every(n => Number.isInteger(n) && n > 0 && n <= 600000) ||
       !Number.isInteger(healthAttempts) || healthAttempts < 1 || healthAttempts > 3 ||
       !Number.isInteger(backoffMs) || backoffMs < 0 || backoffMs > 5000) {

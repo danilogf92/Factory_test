@@ -1,0 +1,21 @@
+ CHANGELOG.md                                       |   8 [32m++[m
+ README.md                                          |   6 [32m+[m[31m-[m
+ documentation/01-arquitectura.md                   |   4 [32m+[m
+ documentation/02-componentes.md                    |  12 [32m+[m[31m-[m
+ documentation/03-verificacion.md                   |   6 [32m+[m[31m-[m
+ documentation/04-operacion-versiones.md            |   4 [32m+[m
+ documentation/05-estado.md                         |   7 [32m++[m
+ documentation/06-contratos.md                      |   4 [32m+[m
+ documentation/README.md                            |   6 [32m+[m[31m-[m
+ .../lecciones/07-recuperacion-infraestructura.md   | 128 [32m+++++++++++++++++++++[m
+ package.json                                       |   5 [32m+[m[31m-[m
+ src/examples/ollama-health-demo.js                 |  17 [32m+++[m
+ src/examples/repair-code-demo.js                   |   4 [32m+[m
+ src/harness/code-repair.js                         |  61 [32m+++++++[m[31m---[m
+ src/harness/loop.js                                |  13 [32m++[m[31m-[m
+ src/llm/infrastructure-error.js                    |  43 [32m+++++++[m
+ src/llm/ollama.js                                  | 120 [32m+++++++++++++++[m[31m----[m
+ src/main.js                                        |  11 [32m+[m[31m-[m
+ tests/infrastructure-recovery.test.js              |  60 [32m++++++++++[m
+ tests/ollama-infrastructure.test.js                |  88 [32m++++++++++++++[m
+ 20 files changed, 551 insertions(+), 56 deletions(-)

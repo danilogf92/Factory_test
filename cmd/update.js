@@ -15,8 +15,12 @@ function allowed(name) {
     const parts = name.split("/");
     if (parts.some(p => !/^[A-Za-z0-9_.-]+$/.test(p) || p==="." || p===".." || p.endsWith(".") || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(p))) return false;
     if (parts.length===1) return ["package.json","README.md","CHANGELOG.md",".gitignore"].includes(name);
-    if (!["src","tests","verification","documentation","cmd"].includes(parts[0])) return false;
+    if (!["src","tests","verification","documentation","cmd","infrastructure"].includes(parts[0])) return false;
     if (parts.slice(1).some(p => p.startsWith(".") || ["node_modules","backups","applied"].includes(p.toLowerCase()))) return false;
+    // Próxima etapa: infraestructura versionada, no datos ni secretos.
+    if (parts[0] === "infrastructure") {
+        return /^(?:infrastructure\/(?:compose(?:\.[a-z0-9-]+)?\.ya?ml|README\.md)|infrastructure\/docker\/(?:[a-z0-9-]+\/)*Dockerfile|infrastructure\/scripts\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:ps1|cmd|sh))$/.test(name);
+    }
     return parts[0] !== "cmd" || (parts.length === 2 && /^(update|rar-store|pack-update)\.js$/.test(parts[1]));
 }
 function safeTarget(root,name) {

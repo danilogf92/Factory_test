@@ -83,3 +83,9 @@ No cerrar el proceso durante una actualización. El rollback automático funcion
 ## Diagnóstico adicional en 0.1.1
 
 Ejecutar node src/examples/ollama-health-demo.js para verificar la sonda HEAD sin inferencia. Agregar --inferir para una consulta pequeña. OLLAMA_URL permite cambiar el destino sin editar código; se conserva el puerto original. Consultar la lección 07. Las versiones de las plantillas futuras serán independientes de la fábrica.
+
+## 0.1.2: configuración propia del equipo
+
+Una vez actualizado, ejecutar `npm run ollama:config -- set windows` si se usa Ollama nativo o `npm run ollama:config -- set docker` si se usa el contenedor. Para ver la configuración efectiva, `npm run ollama:config -- show`. En PowerShell, `Remove-Item Env:OLLAMA_URL -ErrorAction SilentlyContinue` elimina una antigua sobrescritura de la sesión. Si npm.ps1 está restringido, usar npm.cmd con los mismos argumentos.
+
+No subir .ollama.local.json, sus temporales, paquetes RAR, respaldos ni candidatos temporales a Git. Revisar git diff --cached antes de cada commit. El archivo local no forma parte del paquete. El actualizador de 0.1.2 admite los archivos de infraestructura permitidos en la lección 08 para futuras versiones.

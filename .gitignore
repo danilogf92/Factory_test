@@ -11,3 +11,7 @@
 /cmd/backups/
 /cmd/.update.lock
 *.log
+
+# Preferencia de Ollama por equipo
+/.ollama.local.json
+/.ollama.local.json.*.tmp

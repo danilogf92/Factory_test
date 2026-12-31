@@ -87,3 +87,16 @@ A diferencia de un controlador determinista, el LLM puede variar sus respuestas.
 ## Ampliación 0.1.1
 
 El adaptador realiza HEAD / con backoff antes del POST de inferencia. Ante fallo de infraestructura, el lazo y el motor de reparación devuelven BLOCKED. El lote textual se detiene y el motor de reparación escribe incident.json en la sesión. Ver [lección 07](lecciones/07-recuperacion-infraestructura.md).
+
+## Configuración de infraestructura (0.1.2)
+
+```mermaid
+flowchart LR
+  E["Executor / generador"] --> A["Adaptador Ollama"]
+  R["Resolución de proveedor"] --> A
+  C["Preferencia local o variable de entorno"] --> R
+  A --> O["Ollama Docker :20006 o Windows :20007"]
+  E --> V["Runner de pruebas Docker"]
+```
+
+La configuración del proveedor se separa del motor y es independiente de la sandbox de ejecución. Seleccionar Windows para la inferencia no implica ejecutar código generado en Windows. Consulte la lección 08.

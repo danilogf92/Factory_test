@@ -1,14 +1,17 @@
-# Learn IA Factory — v0.1.1
+# Learn IA Factory — v0.1.2
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
 ## Inicio rápido
 
-Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en `http://127.0.0.1:20006`. No requiere instalar paquetes npm.
+Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en el perfil seleccionado (Docker 20006 o Windows 20007). No requiere instalar paquetes npm.
 
 ```powershell
 node --test
-node src/examples/ollama-health-demo.js
+npm run ollama:config -- show
+# Seleccionar si se usa Ollama nativo de Windows:
+npm run ollama:config -- set windows
+node src/examples/ollama-health-demo.js --inferir
 node src/examples/run-tests-demo.js
 node src/examples/repair-code-demo.js
 ```
@@ -25,6 +28,8 @@ La última prueba necesita inferencia local. La versión 0.1.1 detecta y clasifi
 - [Estado, evidencias y próximos pasos](documentation/05-estado.md)
 - [Guía de contratos](documentation/06-contratos.md)
 - [Lección 07: recuperación de infraestructura](documentation/lecciones/07-recuperacion-infraestructura.md)
+
+- [Lección 08: proveedores Ollama](documentation/lecciones/08-proveedores-ollama.md)
 
 ## Actualizaciones
 

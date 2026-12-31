@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.1.1
+# Manual de Learn IA Factory 0.1.2
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -12,6 +12,8 @@
 | [06 Contratos](06-contratos.md) | Datos de tareas, resultados y ejemplos |
 | [Lección 07](lecciones/07-recuperacion-infraestructura.md) | Errores tipados, backoff, cancelación y ejercicios |
 
+| [Lección 08](lecciones/08-proveedores-ollama.md) | Configuración local, perfiles de Ollama y benchmark |
+
 ## Ruta de aprendizaje
 
 1. LLM Adapter, API Ollama y presupuesto de tokens.
@@ -24,6 +26,7 @@
 8. Quality Gate, TAP y reparación basada en candidatos.
 9. Contrato genérico y gestión de versiones (presente versión).
 10. Recuperación de infraestructura (0.1.1).
-11. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
+11. Configuración de proveedores y métricas comparativas (0.1.2).
+12. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
 
 Los diagramas se incluyen en Mermaid y se renderizan en GitHub; si el visor local no admite Mermaid, las explicaciones y tablas contienen la misma información.
