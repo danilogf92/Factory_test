@@ -94,3 +94,7 @@ El mismo POST /api/projects admite template=base o auth con version=1.0.0. La co
 ## Hotfix 0.6.1
 
 El catálogo publica AUTH 1.0.1 y BASE 1.0.0; reconoce copias AUTH 1.0.0 pero no permite copiarlas de nuevo.
+
+## RBAC 0.7.0
+
+El catálogo agrega template=rbac, version=1.0.0. Las rutas administrativas pertenecen al proyecto generado /api/admin, no al harness. Consulte la lección 14.

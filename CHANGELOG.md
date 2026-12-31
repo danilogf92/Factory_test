@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## 0.7.0 — RBAC (candidato)
+
+- Plantilla RBAC 1.0.0 en catálogo, independiente de BASE y AUTH 1.0.1, con puertos 21300/21301.
+- Dashboard, cuatro roles del sistema, administración de usuarios, roles personalizados de lectura y guard de permisos.
+- Bootstrap local explícito y único de Super Admin, invalidación de sesiones al editar usuarios, protección de mutaciones.
+- Pruebas HTTP de autorización y smoke RBAC de Docker; despliegue Windows/MongoDB todavía pendiente.
+
+
 ## 0.6.1 — Hotfix de Docker Compose
 
 - Reproducido y corregido el bloque YAML de AUTH_COOKIE_SECURE. AUTH 1.0.1 sustituye a la versión defectuosa en el catálogo.

@@ -13,7 +13,7 @@ function fixture(t){
 }
 const input=name=>({name,template:"base",version:"1.0.0"});
 test("Catálogo BASE tiene versión independiente y contrato fijo",t=>{
- const {manager}=fixture(t);assert.equal(manager.catalog()[0].version,"1.0.0");assert.deepEqual(manager.catalog().map(t=>[t.id,t.version]),[["base","1.0.0"],["auth","1.0.1"]]);
+ const {manager}=fixture(t);assert.equal(manager.catalog()[0].version,"1.0.0");assert.deepEqual(manager.catalog().map(t=>[t.id,t.version]),[["base","1.0.0"],["auth","1.0.1"],["rbac","1.0.0"]]);
 });
 test("Copiar todos los archivos y verificar hashes de destino",t=>{
  const {manager}=fixture(t);const project=manager.create(input("maintenance-base"));
@@ -109,4 +109,16 @@ test("Reparación se niega a escribir un Compose que no coincide con el fallo co
  assert.throws(()=>manager.repairAuth("legacy-auth"),e=>e.code==="REPAIR_UNAVAILABLE");
  assert.equal(fs.readFileSync(file,"utf8"),"# custom\n");
  assert.ok(!fs.existsSync(file+".v0.6.0.bak"));
+});
+test("RBAC independiente, manifiesto íntegro, puertos distintos y bootstrap explícito",t=>{
+ const {manager}=fixture(t);
+ const p=manager.create({name:"maintenance-rbac",template:"rbac",version:"1.0.0"});
+ const marker=JSON.parse(fs.readFileSync(path.join(p.path,"factory-project.json")));
+ assert.equal(marker.template,"rbac");assert.ok(p.fileCount>46);
+ for(const f of marker.files)assert.equal(createHash("sha256").update(fs.readFileSync(path.join(p.path,f.path))).digest("hex"),f.sha256);
+ for(const file of ["backend/src/rbac/permission.guard.ts","backend/src/rbac/bootstrap-admin.ts","frontend/src/AdminPanel.tsx","bootstrap-admin.cmd"])assert.ok(fs.existsSync(path.join(p.path,file)));
+ const yaml=fs.readFileSync(path.join(p.path,"infrastructure/compose.yml"),"utf8");
+ assert.ok(yaml.includes('AUTH_COOKIE_NAMESPACE: "${BACKEND_PORT:-21300}"\n      AUTH_COOKIE_SECURE: "${AUTH_COOKIE_SECURE:-false}"'));
+ assert.ok(yaml.includes('127.0.0.1:${FRONTEND_PORT:-21301}:80'));
+ assert.equal(manager.list()[0].template,"rbac");
 });

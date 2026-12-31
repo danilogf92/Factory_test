@@ -107,3 +107,10 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - AUTH 1.0.1 corregida; catálogo no permite nuevas copias 1.0.0, pero inventario reconoce las copias antiguas. Comando repair-auth modifica solo el bloque conocido, conserva respaldo y origen.
 - PyYAML valida sintaxis de la nueva plantilla; gate test:compose usa el parser real de Docker cuando está disponible. Docker en Windows todavía pendiente.
 - Verificado tras cerrar el hotfix: 102/102 harness, 9/9 API, compilación del frontend, catálogo AUTH 1.0.1 por proxy y nueva copia HTTP 201 con YAML válido. `npm run test:compose` devuelve ENOENT en el entorno sin Docker; gate Docker/Windows pendiente.
+
+## Actualización 0.7.0 (candidato)
+- RBAC 1.0.0: 59 archivos, copia independiente y reversible de AUTH 1.0.1. BASE y AUTH no se modifican. Catálogo admite tres plantillas; verificación de integridad SHA-256.
+- 103/103 pruebas harness, 10/10 HTTP Express. Proyecto recién creado: 12/12 backend (HTTP NestJS con persistencia inyectada), 10/10 frontend, compilaciones TypeScript/Vite. Verificados 401/403/200, imposibilidad de elevar permiso, invalidación de sesión y roles personalizados de lectura.
+- Runtime Linux: fábrica 21000/21001, POST RBAC 201, duplicado 409, YAML generado válido; NestJS 21300 y Vite 21301 sirvieron interfaz y API por proxy con health 200, dependencias ausentes 503 y administración sin sesión 401.
+- Docker, MongoDB y Redis reales no disponibles aquí; pendiente comprobar índices, persistencia, bootstrap de Super Admin y flujo visual completo en Windows. Estado: candidato de desarrollo verificado localmente, no versión estable ni apta para producción.
+- Repositorio indicado por usuario: Factory_test. Conexión GitHub confirmada, pero el entorno actual no expuso herramientas de repositorio y CLI sin sesión; no se creó commit remoto ni rama sin verificar su contenido. El paquete incremental parte de la última fuente entregada (0.6.1).

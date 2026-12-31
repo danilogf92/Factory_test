@@ -1,0 +1,242 @@
+{
+  "id": "rbac",
+  "version": "1.0.0",
+  "files": [
+    {
+      "source": "README.md",
+      "sha256": "bdab99b42bdb56e9ad8db4a030dfa638686c07e918b741ea01fe334ab066db45"
+    },
+    {
+      "source": "backend/Dockerfile",
+      "sha256": "61225146c486d6997268cc6d05de0760a2928a4ac11e0bdfd401859ab7fe23da"
+    },
+    {
+      "source": "backend/auth.check.cjs",
+      "sha256": "6f40dcc5739a88c85719555fa0aec6ac13e19eac39e7ca725cfa73a619f6968d"
+    },
+    {
+      "source": "backend/auth.live.cjs",
+      "sha256": "c4c9f665ff965645c4a86aadce5a9de90cfd6ac4581be004a2ca81b4ef216856"
+    },
+    {
+      "source": "backend/dockerignore.template",
+      "sha256": "3ea63e4d8c6b493b15364830c7c19d6b9d10c2e402f7a65a729b4eda576d3026"
+    },
+    {
+      "source": "backend/health.check.cjs",
+      "sha256": "7cf368b1b42c2ecbe76260e5cbadaa1e6a47c7ec9fcb951a2fb32fa93012a408"
+    },
+    {
+      "source": "backend/package-lock.json",
+      "sha256": "dfe0bc2e14e3a51eb0196088341de12db0079235984e2370ccc17b890fc89a0a"
+    },
+    {
+      "source": "backend/package.json",
+      "sha256": "7dd341c4b263f14f82d667eac6d6b98968d8dc9357a0f186c265ce8fa00c02b3"
+    },
+    {
+      "source": "backend/rbac.check.cjs",
+      "sha256": "8b1a289f63916528891fa88fc28a7e50195981446df98b4419a191fcfd505292"
+    },
+    {
+      "source": "backend/rbac.live.cjs",
+      "sha256": "c2bbd38e76f9664f6403f3acf1d98cf6f5c90a4ab0a5fe1b8a1906b80062d421"
+    },
+    {
+      "source": "backend/src/app.module.ts",
+      "sha256": "661cced72d229e3f62bad07bd2fe212f720e898b8d7954d477b0158c9ecdcb69"
+    },
+    {
+      "source": "backend/src/auth/auth.controller.ts",
+      "sha256": "ee6588059e14f619be1c26204352119380393b10bde64bd0c41d2426e60fed8e"
+    },
+    {
+      "source": "backend/src/auth/auth.module.ts",
+      "sha256": "c244832599b019e93fe68f109a78365114de73b74ec2013346dad9ba228af895"
+    },
+    {
+      "source": "backend/src/auth/auth.service.ts",
+      "sha256": "6c1f2cb8baf75e0590e2b2852550c84eecb94fbe760856b8cfbdfff1a3a71bbe"
+    },
+    {
+      "source": "backend/src/auth/contracts.ts",
+      "sha256": "b287523f65432ea98318d0095b42abe49cae2a6939cd775164d64bf641acc4cf"
+    },
+    {
+      "source": "backend/src/auth/local-request.ts",
+      "sha256": "40d2db433293c371914cc153d162dfa169065bae8f07ef1f69f84a53811b767e"
+    },
+    {
+      "source": "backend/src/auth/mongo-auth.store.ts",
+      "sha256": "e1dc73d82ecd29068e946f81edcd15f05cb72b6919d18db455d3d350671175d1"
+    },
+    {
+      "source": "backend/src/auth/password.ts",
+      "sha256": "227c31134a3e6810b598917a93e27967286e0348d617779ec3685d724a8a0293"
+    },
+    {
+      "source": "backend/src/health/health.controller.ts",
+      "sha256": "f6b39c7ec3ec55a4c7751a6da104d69d9b410ee04079fbfe9430f7542e9a20c5"
+    },
+    {
+      "source": "backend/src/health/health.module.ts",
+      "sha256": "a8800ff7d2c35b74bd3c480e979156421643cd9e390d25d2238c625ff83bace0"
+    },
+    {
+      "source": "backend/src/health/health.service.ts",
+      "sha256": "53ad2c3026d5b27fc5277febeffd1c135254109dfa373649fc7c4fe8e1352e18"
+    },
+    {
+      "source": "backend/src/main.ts",
+      "sha256": "5f44680e6969e427000353afba651d418a0d2938545f27514885b671feb3fa20"
+    },
+    {
+      "source": "backend/src/rbac/admin.controller.ts",
+      "sha256": "5b80a58853a53f26e5a52cdcb77090f653ae407d35112333b22b335fb8081fbc"
+    },
+    {
+      "source": "backend/src/rbac/admin.service.ts",
+      "sha256": "098857ed8c26740bb64cbcf3ab0c21d8551acbbb9148af519615d91a59c1df65"
+    },
+    {
+      "source": "backend/src/rbac/bootstrap-admin.ts",
+      "sha256": "25a10a907e58764126030e353e648a50472979effaad30af07674023d52227b3"
+    },
+    {
+      "source": "backend/src/rbac/permission.guard.ts",
+      "sha256": "a9a692eb0d30a984ab7665bd45e3b61ff0e71c71ad81fdc9d69ea1cc31102a7b"
+    },
+    {
+      "source": "backend/src/rbac/rbac.module.ts",
+      "sha256": "26fbee30e21cbc097790caabb32d0cb5a8ffc595ad1f8f8b192da9d97da9aace"
+    },
+    {
+      "source": "backend/src/rbac/roles.ts",
+      "sha256": "1af25e4614e48cf7730d815908edafd9756da8cf761c8047fa52459fc29c5902"
+    },
+    {
+      "source": "backend/tsconfig.json",
+      "sha256": "c1d83f1ffb307bbd701399a6b5204c639871eb02c1382c09c06bf66881ff5f84"
+    },
+    {
+      "source": "bootstrap-admin.cmd",
+      "sha256": "11aabe9ae2fb2dea003c267aeba15b76303ad82c079035f4309acf64fadbff47"
+    },
+    {
+      "source": "documentation/arquitectura.md",
+      "sha256": "48ea1bdba460d124a86e79f20b7655569efa3deaf46e109eac841c7a620db05d"
+    },
+    {
+      "source": "env.development.example",
+      "sha256": "7a260e679e967234059c0419051f97882e4584e95796b5df54417ec8fdb31366"
+    },
+    {
+      "source": "env.production.example",
+      "sha256": "47c96b87ca88906eaa57b9510271fae22f5679fbfb190f3128360fd7222c33d4"
+    },
+    {
+      "source": "env.test.example",
+      "sha256": "dea0763d410540ab5157b3ddf5a55cb576b58b9f5f9637ef7f6bcb58f7b91395"
+    },
+    {
+      "source": "frontend/Dockerfile",
+      "sha256": "d5d2afd5b40e29004175221c6b9dcbf9cffc41b4aaeeecf26641dae418730c26"
+    },
+    {
+      "source": "frontend/auth.check.mjs",
+      "sha256": "26f57686e379a48109690cb4acc9e3758240e0deacdf175fa96c38cbdb51c287"
+    },
+    {
+      "source": "frontend/dockerignore.template",
+      "sha256": "3ea63e4d8c6b493b15364830c7c19d6b9d10c2e402f7a65a729b4eda576d3026"
+    },
+    {
+      "source": "frontend/health.check.mjs",
+      "sha256": "b7eecb96b82ca6fc66ec58537b9e9ce4273c692899dea990fdf787a37085f581"
+    },
+    {
+      "source": "frontend/index.html",
+      "sha256": "15ce7d3b6f4977afe40c2971b57cf258099dff8b3d8176361909589bbba961af"
+    },
+    {
+      "source": "frontend/nginx.conf",
+      "sha256": "7ed4cbc05d906761e74969d862c75ce8a9dfdb15b7df84da2aee3881ae03bf7c"
+    },
+    {
+      "source": "frontend/package-lock.json",
+      "sha256": "1f16b934627854ee7d8c1e5718d599dec4b87fa7dc083ec2010f1c06036dec8d"
+    },
+    {
+      "source": "frontend/package.json",
+      "sha256": "51c41ce2fa6a4f1bbe7cdd56ec759f6d6ecbc2af790cc608f2ff5209d2927b6e"
+    },
+    {
+      "source": "frontend/rbac.check.mjs",
+      "sha256": "e939c6d475ecee1b4249be83789ec33c35294d39ad19693c9171061a5c2300c7"
+    },
+    {
+      "source": "frontend/src/AdminPanel.tsx",
+      "sha256": "454f1cdcada08d44367566cd5e36d13ab313ab37173885048d3bb99a66c55081"
+    },
+    {
+      "source": "frontend/src/AuthPanel.tsx",
+      "sha256": "c2fdfdb23760c318635b8e60466f2c855ad1e909df5ede37b0a60f35deae8ba0"
+    },
+    {
+      "source": "frontend/src/admin.d.mts",
+      "sha256": "a0434478742ff00e64b2ee3b4d79500e350af0abcd220a0ab51479d1f744bed0"
+    },
+    {
+      "source": "frontend/src/admin.mjs",
+      "sha256": "1b5902fdda1b5d1c9b99091534f18f4ee3e14edcbb8af2a626281af181ecbe14"
+    },
+    {
+      "source": "frontend/src/auth.d.mts",
+      "sha256": "adbe1ce9422d4d94d66a6cceeea95ef866aacf25a07d55363f0d12988713af1a"
+    },
+    {
+      "source": "frontend/src/auth.mjs",
+      "sha256": "31343ca77301a8da015b96cd4dc3682c01dcec5a4ae3043dd43cf3a078690424"
+    },
+    {
+      "source": "frontend/src/health.d.mts",
+      "sha256": "17b778adca6c0fbf75d51b0b14ccd75ca4491c88796cab9fa934944260ab21a5"
+    },
+    {
+      "source": "frontend/src/health.mjs",
+      "sha256": "9d806fc2e88568d8baf7b612bf02131f8c859997d31a2654a10a3c748642445b"
+    },
+    {
+      "source": "frontend/src/main.tsx",
+      "sha256": "adda59d6a98f222cf93a97e53835a7f431a4ab364ef1797fcd20d64c42c634cb"
+    },
+    {
+      "source": "frontend/src/styles.css",
+      "sha256": "b12cb8c0b02f8ba88cbb1125696267c55fa6c8ed9b32c7afd9845b9e78fb722e"
+    },
+    {
+      "source": "frontend/tsconfig.json",
+      "sha256": "52d0b778c831ec7bd1684f298196358cea694eb0d9c03f643805dae415ab9976"
+    },
+    {
+      "source": "frontend/vite.config.ts",
+      "sha256": "6353e020bf2185efe661e62cbf1392124085f84bda4c5d286827ad3009c31654"
+    },
+    {
+      "source": "gitignore.template",
+      "sha256": "d7a9944f091730ff093b57f88449e69eb26cd4ae71679c910df2f392eec348a9"
+    },
+    {
+      "source": "infrastructure/compose.yml",
+      "sha256": "58d0a4917b8e7f4165b850ac6dd62d854f047def4245ba3ffa860b8c3b6cc6e6"
+    },
+    {
+      "source": "start.cmd",
+      "sha256": "e2689eadc647efb5d653abd1bc6ec05d50207b983b395a455614f91bcd232f19"
+    },
+    {
+      "source": "stop.cmd",
+      "sha256": "6062d332eabd5354365b97ee141417391704447a0c7b87c42a7bfd4c5637d021"
+    }
+  ]
+}

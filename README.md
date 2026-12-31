@@ -1,4 +1,4 @@
-# Learn IA Factory — v0.6.1
+# Learn IA Factory — v0.7.0
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
@@ -100,6 +100,12 @@ npm run test:compose
 ```
 
 El comando de reparación sustituye exclusivamente el bloque defectuoso conocido y guarda el Compose original como compose.yml.v0.6.0.bak. Si ya está corregido, no escribe. La identidad de copia original se conserva. `test:compose` usa Docker Compose config --quiet para validar plantillas en copias temporales sin levantar servicios.
+
+## Plantilla RBAC (0.7.0)
+
+En Proyectos y plantillas elige RBAC 1.0.0, o usa `npm run template -- create maintenance-rbac rbac`. El proyecto es independiente de BASE y AUTH. En la carpeta generada ejecuta `start.cmd` y abre http://127.0.0.1:21301. Registra una cuenta User y ejecuta `bootstrap-admin.cmd tu-correo@example.test` en esa misma carpeta para crear el único Super Admin. Luego inicia sesión nuevamente. Incluye dashboard, administración de usuarios y roles, permisos en backend y menú dinámico.
+
+- [Lección 14: RBAC](documentation/lecciones/14-rbac.md).
 
 ## Actualizaciones
 

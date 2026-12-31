@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.6.1
+# Manual de Learn IA Factory 0.7.0
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -23,6 +23,8 @@
 | [Lección 12](lecciones/12-template-engineering.md) | Catálogo, copia determinista, proyectos NestJS/React y Docker |
 
 | [Lección 13](lecciones/13-auth.md) | AUTH, sesiones y arranque automático |
+
+| [Lección 14](lecciones/14-rbac.md) | Dashboard, roles, permisos y guard de autorización |
 
 ## Ruta de aprendizaje
 

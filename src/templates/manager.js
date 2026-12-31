@@ -6,7 +6,8 @@ const { createHash, randomUUID } = require("node:crypto");
 const ROOT = path.resolve(__dirname, "../../workspace");
 const CATALOG = [
   {id:"base",version:"1.0.0",name:"BASE",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"Estructura inicial con salud y readiness; sin autenticación ni permisos."},
-  {id:"auth",version:"1.0.1",name:"AUTH",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"BASE + registro, inicio/cierre de sesión y perfil protegido; sin roles ni permisos."}
+  {id:"auth",version:"1.0.1",name:"AUTH",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"BASE + registro, inicio/cierre de sesión y perfil protegido; sin roles ni permisos."},
+  {id:"rbac",version:"1.0.0",name:"RBAC",stack:["NestJS","React","TypeScript","MongoDB","Redis","Docker"],description:"AUTH + dashboard, administración de usuarios, roles del sistema y permisos personalizados."}
 ];
 const SHA = data => createHash("sha256").update(data).digest("hex");
 const RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i;

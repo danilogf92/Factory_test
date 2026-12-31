@@ -49,7 +49,7 @@ export default function App(){
     void act(()=>api.resume()).catch(()=>{});
   }
   return <main className="shell">
-    <header className="header"><div className="brand"><div className="logo" aria-hidden="true"><i/><i/><i/><i/></div><div><h1>Learn IA Factory</h1><span>Harness local · v0.6.1</span></div></div>
+    <header className="header"><div className="brand"><div className="logo" aria-hidden="true"><i/><i/><i/><i/></div><div><h1>Learn IA Factory</h1><span>Harness local · v0.7.0</span></div></div>
       <button className="secondary" onClick={()=>{health.refresh();jobs.refresh();catalog.refresh();}}>Actualizar sistema</button>
     </header>
     <div className="heading"><div><h2>Centro de ejecución</h2><p>Envía tareas y verifica el resultado del harness.</p></div><span className={"connection "+(apiReady?"success":"warning")}><span className={"dot "+(apiReady?"success":"warning")}/>{apiReady?"API conectada":"Sin conexión confirmada"}</span></div>
