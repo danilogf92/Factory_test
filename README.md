@@ -1,0 +1,39 @@
+# Learn IA Factory — v0.1.0
+
+Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
+
+## Inicio rápido
+
+Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en `http://127.0.0.1:20006`. No requiere instalar paquetes npm.
+
+```powershell
+node --test
+node src/examples/run-tests-demo.js
+node src/examples/repair-code-demo.js
+```
+
+La última prueba necesita inferencia local. La versión 0.1.0 conserva el código de aprendizaje original: no garantiza que la conexión con Ollama esté disponible en todo momento.
+
+## Documentación en español
+
+- [Índice y ruta de aprendizaje](documentation/README.md)
+- [Arquitectura y diagramas](documentation/01-arquitectura.md)
+- [Módulos y código](documentation/02-componentes.md)
+- [Pruebas, herramientas y reparación](documentation/03-verificacion.md)
+- [Instalación, Git y actualizaciones](documentation/04-operacion-versiones.md)
+- [Estado, evidencias y próximos pasos](documentation/05-estado.md)
+- [Guía de contratos](documentation/06-contratos.md)
+
+## Actualizaciones
+
+Coloca un único paquete `Learn_IA_FACTORY_update_vX.Y.Z.rar` suministrado para el proyecto en `cmd/` y ejecuta:
+
+```powershell
+.\cmd\update.cmd
+```
+
+Se comprueba la versión inicial, se validan los archivos y sus hashes, se respaldan los originales, se aplica la actualización y se ejecutan las pruebas de regresión. No se elimina `workspace/` ni `.git/`. Consulta la guía antes de actualizar.
+
+## Licencia
+
+No se ha asignado una licencia en esta versión. El propietario debe decidirla antes de distribuir el proyecto públicamente.

@@ -1,0 +1,13 @@
+/update/
+/node_modules/
+/.env
+/.env.*
+/workspace/*
+!/workspace/calculator.js
+!/workspace/factorial.js
+!/workspace/generated-calculator.js
+/cmd/*.rar
+/cmd/applied/
+/cmd/backups/
+/cmd/.update.lock
+*.log
