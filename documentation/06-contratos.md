@@ -64,3 +64,7 @@ Los valores vienen de la ejecución real, no de una predicción. Puede haber exi
 | SWITCH_MODEL | Utilizar el fallback configurado |
 
 Las excepciones fetch failed, errores de archivos o generación no se integran todavía en todos los estados del contrato; se documenta como trabajo pendiente.
+
+## Contrato de bloqueo 0.1.1
+
+BLOCKED incluye failure (code, phase, httpStatus, transportCode, retryable, inferenceUncertain, healthAttempts), reason, attempts e history. En reparación agrega candidate, pendingCorrection, session y ruta incidentPath si se guardó la evidencia. No equivale a FAILED funcional ni a PASSED.

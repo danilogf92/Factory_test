@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.1.0
+# Manual de Learn IA Factory 0.1.1
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -10,6 +10,7 @@
 | [04 Operación y versiones](04-operacion-versiones.md) | Windows, Git, paquetes RAR y rollback |
 | [05 Estado](05-estado.md) | Evidencias, límites y pasos posteriores |
 | [06 Contratos](06-contratos.md) | Datos de tareas, resultados y ejemplos |
+| [Lección 07](lecciones/07-recuperacion-infraestructura.md) | Errores tipados, backoff, cancelación y ejercicios |
 
 ## Ruta de aprendizaje
 
@@ -22,6 +23,7 @@
 7. Generación, validación sintáctica y pruebas en Docker.
 8. Quality Gate, TAP y reparación basada en candidatos.
 9. Contrato genérico y gestión de versiones (presente versión).
-10. Pendientes: fallos de infraestructura, checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
+10. Recuperación de infraestructura (0.1.1).
+11. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
 
 Los diagramas se incluyen en Mermaid y se renderizan en GitHub; si el visor local no admite Mermaid, las explicaciones y tablas contienen la misma información.

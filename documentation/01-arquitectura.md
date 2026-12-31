@@ -83,3 +83,7 @@ El código original no se sobrescribe ni se publica automáticamente. Los candid
 | Protección | Presupuesto, validación y sandbox |
 
 A diferencia de un controlador determinista, el LLM puede variar sus respuestas. Las decisiones de calidad deben basarse en reglas y pruebas reproducibles.
+
+## Ampliación 0.1.1
+
+El adaptador realiza HEAD / con backoff antes del POST de inferencia. Ante fallo de infraestructura, el lazo y el motor de reparación devuelven BLOCKED. El lote textual se detiene y el motor de reparación escribe incident.json en la sesión. Ver [lección 07](lecciones/07-recuperacion-infraestructura.md).

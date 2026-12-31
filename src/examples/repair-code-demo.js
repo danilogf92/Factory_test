@@ -11,6 +11,10 @@ async function main() {
 
   console.table(result.history);
 
+  if (result.failure) console.table(result.failure);
+  if (result.candidate) console.log("Candidato conservado:", result.candidate);
+  if (result.incidentPath) console.log("Evidencia persistida:", result.incidentPath);
+  if (result.incidentWarning) console.warn(result.incidentWarning);
   if (result.file) {
     console.log("Verified candidate:", result.file);
   }

@@ -5,26 +5,29 @@ const { generateCode } = require("../generators/code-generator");
 const { writeFile } = require("../tools/write-file");
 const { runTests } = require("../tools/run-tests");
 const { validateCode } = require("../validators/code");
+const { InfrastructureError } = require("../llm/infrastructure-error");
 
 const ROOT = path.resolve(__dirname, "../../workspace");
 
-async function repairCode(task) {
+async function repairCode(task, {
+  generate = generateCode, verify = runTests, root = ROOT,
+} = {}) {
   const maxAttempts = task.maxAttempts;
   const history = [];
   const signatures = new Set();
 
-  await fs.mkdir(ROOT, {
+  await fs.mkdir(root, {
     recursive: true,
   });
 
-  const session = await fs.mkdtemp(path.join(ROOT, "repair-"));
+  const session = await fs.mkdtemp(path.join(root, "repair-"));
 
   let code = task.initialCode;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    console.log(`Repair attempt ${attempt}/${maxAttempts}`);
+    console.log(`Intento de reparación ${attempt}/${maxAttempts}`);
 
-    // Detect repeated candidates
+    // Detectar candidatos repetidos
 
     const signature = code.trim();
 
@@ -38,7 +41,7 @@ async function repairCode(task) {
 
     signatures.add(signature);
 
-    // Validate JavaScript syntax
+    // Validar la sintaxis de JavaScript
 
     const validation = validateCode(code);
 
@@ -50,23 +53,23 @@ async function repairCode(task) {
       };
     }
 
-    // Create independent candidate directory
+    // Crear directorio independiente
 
     const candidateDirectory = path.join(session, `attempt-${attempt}`);
 
-    // Save candidate
+    // Guardar candidato
 
     const file = await writeFile(task.filename, code, candidateDirectory);
 
-    // Execute functional tests
+    // Ejecutar pruebas funcionales
 
-    const result = await runTests({
+    const result = await verify({
       workspace: candidateDirectory,
       verificationFile: task.verificationFile,
       expectedTests: task.expectedTests,
     });
 
-    // Register execution history
+    // Registrar historial
 
     history.push({
       attempt,
@@ -78,7 +81,7 @@ async function repairCode(task) {
 
     console.table(result.report);
 
-    // Finish if all acceptance criteria pass
+    // Finalizar si se cumplen los criterios
 
     if (result.passed) {
       return {
@@ -89,13 +92,13 @@ async function repairCode(task) {
       };
     }
 
-    // Check repair budget
+    // Comprobar presupuesto de reparación
 
     if (attempt >= maxAttempts) {
       break;
     }
 
-    // Check whether the failure can be repaired
+    // Determinar si el fallo es reparable
 
     if (
       result.exitCode !== 1 ||
@@ -109,11 +112,13 @@ async function repairCode(task) {
       };
     }
 
-    // Request a correction from the LLM
+    // Solicitar corrección al LLM
 
-    console.log("Requesting code correction...");
+    console.log("Solicitando corrección de código...");
 
-    const correction = await generateCode(`
+    let correction;
+    try {
+      correction = await generate(`
 Correct the following software implementation.
 
 Original requirements:
@@ -130,13 +135,31 @@ Requirements:
 - Fix the implementation.
 - Return only the complete JavaScript source code.
 `);
+    } catch (error) {
+      if (!(error instanceof InfrastructureError)) throw error;
+      // Conserva el candidato y su evidencia; reanudar automáticamente será otra lección.
+      const blocked = {
+        taskId: task.id, status: "BLOCKED", reason: error.message, failure: error.toJSON(),
+        attempts: attempt, pendingCorrection: true,
+        candidate: file.path, session, history,
+      };
+      // Persistir únicamente evidencia acotada, sin prompt ni salida cruda del modelo.
+      const incidentPath = path.join(session, "incident.json");
+      try {
+        await fs.writeFile(incidentPath, JSON.stringify(blocked, null, 2), { flag: "wx", encoding: "utf8" });
+        blocked.incidentPath = incidentPath;
+      } catch {
+        blocked.incidentWarning = "No se pudo persistir el incidente; el candidato y el resultado en memoria se conservan.";
+      }
+      return blocked;
+    }
 
-    // Prepare the next candidate
+    // Preparar el siguiente candidato
 
     code = correction.code;
   }
 
-  // Stop when the repair budget is exhausted
+  // Finalizar al agotar el presupuesto
 
   return {
     status: "FAILED",

@@ -26,7 +26,7 @@ documentation/      # Manual técnico
 | Archivo | Responsabilidad y concepto |
 |---|---|
 | src/main.js | Ejecuta las tareas textuales secuencialmente y muestra historial. Punto de entrada; no genera un sistema completo. |
-| src/llm/ollama.js | askLLM: POST /api/generate a 127.0.0.1:20006, modelo configurable, stream false, think false, temperature 0.1 y presupuesto 64 tokens por defecto. Devuelve JSON y propaga excepciones. |
+| src/llm/ollama.js | askLLM: POST /api/generate a 127.0.0.1:20006, modelo configurable, stream false, think false, temperature 0.1 y presupuesto 64 tokens por defecto. Devuelve JSON; desde 0.1.1 realiza sonda HEAD y propaga errores tipados. |
 | src/metrics/inference.js | Convierte nanosegundos a segundos y calcula tokens/s a partir de eval_count / eval_duration. Distingue carga, prompt y generación. |
 | src/validators/response.js | Valida done, done_reason=stop y coincidencia textual exacta de la respuesta esperada, después de trim. |
 | src/tasks/definitions.js | 5 casos experimentales TASK-001 a TASK-005; TASK-004 espera 99 deliberadamente; TASK-005 tiene modelo alternativo. |
@@ -58,9 +58,15 @@ documentation/      # Manual técnico
 - Respuestas textuales: 64 tokens por defecto; generación de código: 256.
 - Lazo textual: 3 intentos en main.js. Reparación: 3 candidatos en CODE-001.
 - Docker: 30 s de proceso cliente, 10 s de intento de limpieza; 128 MB RAM, 1 CPU, 64 procesos.
-- No existe un deadline global de inferencia ni un límite total por proyecto. El tiempo total del cliente incluye latencias adicionales a las métricas del modelo.
+- Desde 0.1.1 existe un deadline HTTP por solicitud (180 s POST, 3 s HEAD), no un límite total por proyecto. El tiempo total del cliente incluye latencias adicionales a las métricas del modelo.
 - El atributo think=false fue ineficaz en los ensayos con Qwen3:4b observados; el modelo alternativo completó la respuesta.
 
 ## Dependency Injection
 
-loop.js recibe un tercer argumento opcional executor, que por defecto es executeTask. En pruebas se pasa un ejecutor simulado. Esto permite comprobar FINISH, SWITCH_MODEL y STOP sin contactar Ollama. El motor code-repair.js aún tiene dependencias directas y no dispone de una prueba específica automatizada de reparación.
+loop.js recibe un tercer argumento opcional executor, que por defecto es executeTask. En pruebas se pasa un ejecutor simulado. Esto permite comprobar FINISH, SWITCH_MODEL y STOP sin contactar Ollama. Desde 0.1.1 el motor code-repair.js admite inyección de generador/verificador y raíz para pruebas; el fallo de conexión se verifica sin Ollama real.
+
+## Nuevos componentes 0.1.1
+
+- src/llm/infrastructure-error.js: error tipado y clasificación de transporte.
+- src/examples/ollama-health-demo.js: HEAD / y, opcionalmente, inferencia mínima.
+- El lazo textual y reparación pueden quedar BLOCKED; el candidato y reporte de incidente se conservan.

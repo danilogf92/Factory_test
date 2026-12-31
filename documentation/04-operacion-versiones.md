@@ -79,3 +79,7 @@ El paquete contiene rutas relativas como src/..., tests/..., verification/..., d
 ## Recuperación ante interrupciones
 
 No cerrar el proceso durante una actualización. El rollback automático funciona ante errores capturados, no ante terminación eléctrica o forzada. Si aparece cmd/.update.lock después de una interrupción, confirmar que no existe otro actualizador activo; consultar el journal y respaldos, restaurar los archivos .bak a las rutas originales y retirar exclusivamente los archivos nuevos anotados, luego retirar el lock manualmente. No borrar respaldos sin verificar la recuperación. Si el backup está incompleto, usar Git o la copia previa. La actualización no sustituye una copia de seguridad ni garantiza la ejecución contra cambios concurrentes.
+
+## Diagnóstico adicional en 0.1.1
+
+Ejecutar node src/examples/ollama-health-demo.js para verificar la sonda HEAD sin inferencia. Agregar --inferir para una consulta pequeña. OLLAMA_URL permite cambiar el destino sin editar código; se conserva el puerto original. Consultar la lección 07. Las versiones de las plantillas futuras serán independientes de la fábrica.

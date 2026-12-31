@@ -23,7 +23,9 @@ No se debe confundir ejecutar un archivo con ejecutar los tests declarados. Un a
 | tests/tap.test.js | 5 |
 | tests/write-file.test.js | 3 |
 | tests/update.test.js | 7 nuevas |
-| Total | 28 |
+| tests/ollama-infrastructure.test.js | 10 |
+| tests/infrastructure-recovery.test.js | 4 |
+| Total | 42 |
 | verification/factorial.check.cjs | 6 adicionales, independientes |
 
 ```powershell
@@ -55,7 +57,7 @@ El parser analiza el resumen textual, no autentica un resultado frente a código
 
 ## Reparación
 
-El motor conserva cada candidato por separado y detecta texto exactamente repetido (trim). Solicita reparación solo ante exitCode=1 y pruebas reportadas como fallidas; las excepciones del generador/HTTP todavía se propagan. No utiliza rollback de publicación porque no existe publicación automática del candidato. El resultado PASSED se refiere a los criterios actuales, no a calidad total del software.
+El motor conserva cada candidato por separado y detecta texto exactamente repetido (trim). Solicita reparación solo ante exitCode=1 y pruebas reportadas como fallidas; desde 0.1.1 las excepciones HTTP tipadas bloquean el proceso y generan evidencia; otras excepciones del generador todavía se propagan. No utiliza rollback de publicación porque no existe publicación automática del candidato. El resultado PASSED se refiere a los criterios actuales, no a calidad total del software.
 
 ## Ejercicio recomendado
 

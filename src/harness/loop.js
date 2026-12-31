@@ -1,6 +1,7 @@
 const { executeTask } = require("./executor");
 const { ProgressMonitor } = require("./progress-monitor");
 const { decideRecovery } = require("./recovery-policy");
+const { InfrastructureError } = require("../llm/infrastructure-error");
 
 async function executeWithRetry(task, maxAttempts = 3, executor = executeTask) {
   const history = [];
@@ -12,7 +13,17 @@ async function executeWithRetry(task, maxAttempts = 3, executor = executeTask) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     console.log(`${task.id} - Attempt ${attempt}/${maxAttempts}`);
 
-    const result = await executor(currentTask);
+    let result;
+    try {
+      result = await executor(currentTask);
+    } catch (error) {
+      if (!(error instanceof InfrastructureError)) throw error;
+      // No se consume el fallback ni se reenvía una inferencia cuyo estado se desconoce.
+      return {
+        taskId: task.id, status: "BLOCKED", reason: error.message,
+        failure: error.toJSON(), attempts: attempt, history,
+      };
+    }
 
     const progress = monitor.observe(result);
 

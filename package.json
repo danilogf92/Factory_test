@@ -1,6 +1,6 @@
 {
   "name": "learn-ia-factory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Harness educativo para IA local y desarrollo de software",
   "type": "commonjs",
@@ -10,6 +10,7 @@
     "start": "node src/main.js",
     "demo:generate": "node src/examples/generate-code-demo.js",
     "demo:verify": "node src/examples/run-tests-demo.js",
-    "demo:repair": "node src/examples/repair-code-demo.js"
+    "demo:repair": "node src/examples/repair-code-demo.js",
+    "demo:health": "node src/examples/ollama-health-demo.js"
   }
 }

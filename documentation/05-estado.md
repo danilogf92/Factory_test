@@ -36,3 +36,10 @@
 - 0.6.0+: especialización de agentes y starter kits. NestJS, React, MongoDB y Redis son metas, no funcionalidades presentes.
 
 Cada versión debe actualizar documentación, changelog, pruebas y las evidencias de verificación. No marcar completado un flujo únicamente por exit code o por una respuesta del LLM.
+
+## Actualización 0.1.1
+
+- 14 nuevas pruebas, 42/42 aprobadas en Node.js 24.24.0; diagnóstico del cliente en servidor HTTP local y mocks.
+- Recuperación acotada de HEAD, deadline de POST, error tipado, BLOCKED y archivo incident.json. No reenviar un POST interrumpido sin conocer su estado.
+- Causa raíz real del fetch failed en Ollama compartido aún pendiente. No se verificó Ollama ni Docker ni CMD en Windows desde este entorno.
+- Roadmap acordado: 0.2.0 Docker y runners; 0.3.0 API Express del harness; 0.4.0 frontend React; 0.5.0 gestor de plantillas BASE NestJS/React; 0.6.0 AUTH; 0.7.0 RBAC; 0.8.0 generación incremental; 0.9.0 agentes; 1.0.0 fábrica. Las plantillas se copian sin LLM y se versionan independientemente.
