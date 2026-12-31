@@ -100,3 +100,7 @@ flowchart LR
 ```
 
 La configuración del proveedor se separa del motor y es independiente de la sandbox de ejecución. Seleccionar Windows para la inferencia no implica ejecutar código generado en Windows. Consulte la lección 08.
+
+## 0.2.0: runner aislado
+
+El adaptador Ollama solo genera; el runner administra el ciclo de vida del contenedor y su evidencia. El quality gate en run-tests.js exige estado confirmado y TAP. Consulte la lección 09.

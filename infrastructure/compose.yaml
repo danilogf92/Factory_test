@@ -1,0 +1,25 @@
+# Laboratorio de infraestructura: una sonda fija, no ejecuta código generado.
+name: learn-ia-factory-sandbox
+services:
+  sandbox-check:
+    image: node:22-alpine
+    pull_policy: never
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "1000:1000"
+    init: true
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1
+    pids_limit: 64
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "1"
+        compress: "false"
+    command: ["node", "-e", "if (process.getuid() !== 1000) process.exit(1); console.log('Sandbox: Node ' + process.version)"]

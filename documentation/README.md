@@ -1,4 +1,4 @@
-# Manual de Learn IA Factory 0.1.2
+# Manual de Learn IA Factory 0.2.1
 
 **Propósito:** aprender a diseñar un harness en vez de depender de un framework que oculte sus mecanismos. El proyecto se desarrolla en JavaScript CommonJS, con nombres de código en inglés y documentación en español.
 
@@ -14,6 +14,8 @@
 
 | [Lección 08](lecciones/08-proveedores-ollama.md) | Configuración local, perfiles de Ollama y benchmark |
 
+| [Lección 09](lecciones/09-docker-runners.md) | Sandbox, recursos, ciclo de vida y evidencia Docker |
+
 ## Ruta de aprendizaje
 
 1. LLM Adapter, API Ollama y presupuesto de tokens.
@@ -27,6 +29,7 @@
 9. Contrato genérico y gestión de versiones (presente versión).
 10. Recuperación de infraestructura (0.1.1).
 11. Configuración de proveedores y métricas comparativas (0.1.2).
-12. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
+12. Docker Runners y aislamiento (0.2.0).
+13. Pendientes: checkpoints, contexto, planificación, tool calling, publicación de candidatos y orquestación multiagente.
 
 Los diagramas se incluyen en Mermaid y se renderizan en GitHub; si el visor local no admite Mermaid, las explicaciones y tablas contienen la misma información.

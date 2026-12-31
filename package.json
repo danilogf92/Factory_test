@@ -1,6 +1,6 @@
 {
   "name": "learn-ia-factory",
-  "version": "0.1.2",
+  "version": "0.2.1",
   "private": true,
   "description": "Harness educativo para IA local y desarrollo de software",
   "type": "commonjs",
@@ -15,6 +15,7 @@
     "demo:repair": "node src/examples/repair-code-demo.js",
     "demo:health": "node src/examples/ollama-health-demo.js",
     "ollama:config": "node src/examples/ollama-config.js",
-    "ollama:benchmark": "node src/examples/ollama-benchmark.js"
+    "ollama:benchmark": "node src/examples/ollama-benchmark.js",
+    "demo:sandbox": "node src/examples/sandbox-demo.js"
   }
 }

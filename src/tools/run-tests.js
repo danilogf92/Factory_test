@@ -1,120 +1,35 @@
-const { execFile } = require("node:child_process");
-const { promisify } = require("node:util");
-const { randomUUID } = require("node:crypto");
 const path = require("node:path");
-
+const { createDockerRunner } = require("../runners/docker-runner");
+const { ROOT } = require("../sandbox/isolation-policy");
 const { parseTAP } = require("../parsers/tap");
 
-const execute = promisify(execFile);
-
-const ROOT = path.resolve(__dirname, "../..");
-
+// Conserva el contrato usado por code-repair, ahora con estado de infraestructura.
 async function runTests({
   workspace = path.join(ROOT, "workspace"),
   verificationFile = "factorial.check.cjs",
   expectedTests = 6,
-} = {}) {
-  // Validate verification filename
-
-  if (!/^[a-zA-Z0-9_-]+\.check\.cjs$/.test(verificationFile)) {
-    throw new Error("Invalid verification filename");
+} = {}, { runner = createDockerRunner() } = {}) {
+  if (!Number.isSafeInteger(expectedTests) || expectedTests < 1) {
+    throw new Error("Cantidad de pruebas esperadas inválida.");
   }
-
-  // Define verification directory
-
-  const verification = path.join(ROOT, "verification");
-
-  // Generate unique container name
-
-  const containerName = `harness-test-${randomUUID()}`;
-
-  // Configure Docker execution
-
-  const args = [
-    "run",
-    "--rm",
-    "--pull=never",
-    "--name",
-    containerName,
-    "--network",
-    "none",
-    "--read-only",
-    "--cap-drop",
-    "ALL",
-    "--security-opt",
-    "no-new-privileges",
-    "--memory",
-    "128m",
-    "--cpus",
-    "1",
-    "--pids-limit",
-    "64",
-    "--user",
-    "1000:1000",
-
-    "--mount",
-    `type=bind,source=${workspace},target=/workspace,readonly`,
-
-    "--mount",
-    `type=bind,source=${verification},target=/verification,readonly`,
-
-    "node:22-alpine",
-    "node",
-    "--test",
-    `/verification/${verificationFile}`,
-  ];
-
-  const start = Date.now();
-
-  try {
-    // Execute tests inside Docker
-
-    const result = await execute("docker", args, {
-      timeout: 30000,
-      maxBuffer: 1024 * 1024,
-    });
-
-    // Parse the functional test report
-
-    const report = parseTAP(result.stdout, expectedTests);
-
-    // Return successful execution result
-
-    return {
-      passed: report.passed,
-      exitCode: 0,
-      durationMs: Date.now() - start,
-      stdout: result.stdout,
-      stderr: result.stderr,
-      report,
-    };
-  } catch (error) {
-    // Attempt container cleanup
-
-    try {
-      await execute("docker", ["rm", "-f", containerName], {
-        timeout: 10000,
-      });
-    } catch {
-      // The container may already have been removed.
-    }
-
-    // Parse available test evidence
-
-    const report = parseTAP(error.stdout || "", expectedTests);
-
-    // Return failed execution result
-
-    return {
-      passed: false,
-      exitCode: error.code ?? null,
-      durationMs: Date.now() - start,
-      stdout: error.stdout || "",
-      stderr: error.stderr || "",
-      error: error.message,
-      report,
-    };
+  const execution = await runner.run({ workspace, verificationFile });
+  const report = parseTAP(execution.stdout, expectedTests);
+  const result = { ...execution, report, passed: false };
+  if (execution.status !== "COMPLETED") return result;
+  if (execution.exitCode === 0 && report.passed) {
+    return { ...result, status: "PASSED", passed: true };
   }
+  const functionalFailure = execution.exitCode === 1 &&
+    report.totalTests === expectedTests && Number.isInteger(report.passedTests) &&
+    Number.isInteger(report.failedTests) && report.failedTests > 0 &&
+    report.passedTests + report.failedTests === expectedTests &&
+    report.cancelledTests === 0 && report.skippedTests === 0 && report.todoTests === 0;
+  if (functionalFailure) return { ...result, status: "FAILED" };
+
+  return {
+    ...result, status: "BLOCKED",
+    failure: { code: "INVALID_TEST_EVIDENCE", phase: "VERIFY",
+      message: "La salida y el código de retorno no demuestran una ejecución válida de las pruebas." },
+  };
 }
-
 module.exports = { runTests };

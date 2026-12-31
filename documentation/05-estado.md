@@ -52,3 +52,18 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Pruebas previstas y verificadas al empaquetar: 53/53 (42 anteriores + 11 nuevas) en Node.js 24.24.0 Linux.
 - La inferencia Windows real, el lanzador PowerShell y la reparación completa quedan pendientes de ejecutar por el usuario. Los logs previos apoyan que la carga nativa funciona, pero no sustituyen la verificación de esta versión.
 - La política de despliegue prepara infraestructura versionada, sin contener todavía servicios nuevos. Próxima etapa 0.2.0: runners Docker; luego API Express y frontend React. Los proyectos generados usarán las tres plantillas NestJS/React BASE, AUTH y RBAC.
+
+
+## Actualización 0.2.0
+
+- Cierre empírico de 0.1.2 en Windows: inferencia, benchmark y reparación factorial 2/6 -> 6/6 según salida del usuario.
+- 70/70 pruebas Node verificadas (17 nuevas) y comprobación real de Docker ausente: BLOCKED, DOCKER_NOT_FOUND, exit 1.
+- Separación de infraestructura, presupuesto y quality gate. La ejecución real de las seis comprobaciones de sandbox y reparación con el runner nuevo está pendiente en Windows; no se declara completada hasta observar el resultado.
+- Siguiente versión 0.3.0: API Express. No avanzar hasta verificar este runner.
+
+
+## Actualización 0.2.1
+
+- Evidencia del usuario en 0.2.0: 70/70 pruebas Node en Windows, Compose válido, runner Docker rechazado antes de ejecutar pruebas por compresión con max-file=1. Limpieza REMOVED, lista de runners vacía, reparación BLOCKED y candidato/incident.json conservados.
+- Corrección de la configuración local por contenedor, sin tocar daemon.json ni los límites. 3 pruebas nuevas reproducen el contrato defectuoso y la clasificación; 73/73 pasan en Node.js 24.24.0 Linux.
+- Pendiente: sonda Compose realmente ejecutada (no solo config), seis pruebas sandbox, reparación factorial y limpieza en Windows. No pasar a Express hasta validar.

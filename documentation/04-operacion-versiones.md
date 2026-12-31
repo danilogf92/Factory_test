@@ -89,3 +89,7 @@ Ejecutar node src/examples/ollama-health-demo.js para verificar la sonda HEAD si
 Una vez actualizado, ejecutar `npm run ollama:config -- set windows` si se usa Ollama nativo o `npm run ollama:config -- set docker` si se usa el contenedor. Para ver la configuración efectiva, `npm run ollama:config -- show`. En PowerShell, `Remove-Item Env:OLLAMA_URL -ErrorAction SilentlyContinue` elimina una antigua sobrescritura de la sesión. Si npm.ps1 está restringido, usar npm.cmd con los mismos argumentos.
 
 No subir .ollama.local.json, sus temporales, paquetes RAR, respaldos ni candidatos temporales a Git. Revisar git diff --cached antes de cada commit. El archivo local no forma parte del paquete. El actualizador de 0.1.2 admite los archivos de infraestructura permitidos en la lección 08 para futuras versiones.
+
+## 0.2.0: operación de runners
+
+Los contenedores son temporales; no hay servidor adicional. infrastructure/scripts/status.cmd lista el proyecto y stop.cmd recibe un nombre exacto, valida identidad y etiqueta antes de limpiar por ID. Consulte infrastructure/README.md y la lección 09.

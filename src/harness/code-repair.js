@@ -9,6 +9,18 @@ const { InfrastructureError } = require("../llm/infrastructure-error");
 
 const ROOT = path.resolve(__dirname, "../../workspace");
 
+// Persistir evidencia acotada, sin el prompt ni la salida cruda.
+async function persistIncident(session, blocked) {
+  const incidentPath = path.join(session, "incident.json");
+  try {
+    await fs.writeFile(incidentPath, JSON.stringify(blocked, null, 2), { flag: "wx", encoding: "utf8" });
+    blocked.incidentPath = incidentPath;
+  } catch {
+    blocked.incidentWarning = "No se pudo persistir el incidente; el candidato y el resultado en memoria se conservan.";
+  }
+  return blocked;
+}
+
 async function repairCode(task, {
   generate = generateCode, verify = runTests, root = ROOT,
 } = {}) {
@@ -81,6 +93,17 @@ async function repairCode(task, {
 
     console.table(result.report);
 
+    // Un fallo de infraestructura no es una razón para modificar el código.
+    if (result.status === "BLOCKED") {
+      const blocked = {
+        taskId: task.id, status: "BLOCKED", reason: result.failure?.message || "Runner bloqueado",
+        failure: result.failure, attempts: attempt, pendingCorrection: false,
+        candidate: file.path, session, history,
+        runner: { containerName: result.containerName, cleanup: result.cleanup, exitCode: result.exitCode },
+      };
+      return persistIncident(session, blocked);
+    }
+
     // Finalizar si se cumplen los criterios
 
     if (result.passed) {
@@ -143,15 +166,7 @@ Requirements:
         attempts: attempt, pendingCorrection: true,
         candidate: file.path, session, history,
       };
-      // Persistir únicamente evidencia acotada, sin prompt ni salida cruda del modelo.
-      const incidentPath = path.join(session, "incident.json");
-      try {
-        await fs.writeFile(incidentPath, JSON.stringify(blocked, null, 2), { flag: "wx", encoding: "utf8" });
-        blocked.incidentPath = incidentPath;
-      } catch {
-        blocked.incidentWarning = "No se pudo persistir el incidente; el candidato y el resultado en memoria se conservan.";
-      }
-      return blocked;
+      return persistIncident(session, blocked);
     }
 
     // Preparar el siguiente candidato

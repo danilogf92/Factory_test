@@ -68,3 +68,7 @@ Las excepciones fetch failed, errores de archivos o generación no se integran t
 ## Contrato de bloqueo 0.1.1
 
 BLOCKED incluye failure (code, phase, httpStatus, transportCode, retryable, inferenceUncertain, healthAttempts), reason, attempts e history. En reparación agrega candidate, pendingCorrection, session y ruta incidentPath si se guardó la evidencia. No equivale a FAILED funcional ni a PASSED.
+
+## 0.2.0: contrato de runTests
+
+Conserva passed, exitCode, durationMs, stdout, stderr y report. Añade status (PASSED/FAILED/BLOCKED), containerName, cleanup (REMOVED/ABSENT/NOT_CREATED/UNCONFIRMED), y failure (code, phase, message cuando hay bloqueo). La reparación no envía código al LLM ante BLOCKED.

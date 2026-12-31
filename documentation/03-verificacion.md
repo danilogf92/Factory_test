@@ -62,3 +62,7 @@ El motor conserva cada candidato por separado y detecta texto exactamente repeti
 ## Ejercicio recomendado
 
 Repetir la tarea factorial, inspeccionar los archivos attempt-1 y attempt-2 y confirmar que el original workspace/factorial.js es idéntico antes y después. Después definir un segundo contrato de calculadora y sus pruebas sin cambiar el motor.
+
+## 0.2.0: gate de infraestructura
+
+El código de salida debe coincidir con el estado Docker. Un error de entorno o informe inválido devuelve BLOCKED, no provoca un nuevo prompt de corrección. Ejecute npm run demo:sandbox para los seis controles del aislamiento y node --test para las 70 pruebas Node.

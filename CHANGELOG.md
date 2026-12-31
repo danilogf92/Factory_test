@@ -1,5 +1,21 @@
 # Historial de versiones
 
+## 0.2.1 — Compatibilidad del driver de logs de Docker
+
+- En Windows 0.2.0, el daemon rechazó local/max-file=1 con compresión predeterminada. Se añade compress=false tanto al runner como a Compose; se mantiene max-size=1m y max-file=1.
+- Clasificación DOCKER_LOGGING_CONFIG y DOCKER_START_ERROR, sin exponer mensajes crudos en el incidente. No se cambian tiempos ni límites de recursos.
+- 3 pruebas de regresión nuevas: fallaron antes de corregir y pasaron tras el cambio. 73/73 pruebas Node verificadas; verificación Docker real pendiente en Windows.
+- No se modifica Ollama ni se reinicia Docker.
+
+## 0.2.0 — Execution Sandbox y Docker Runners
+
+- Extracción de la política de recursos y montajes, runner de ciclo create/start/inspect/rm.
+- Distinguir fallo funcional de BLOCKED; evitar inferencia ante fallos Docker; registrar incident.json.
+- Infraestructura Compose de sonda fija, scripts de inicio puntual, estado y limpieza individual.
+- Seis controles funcionales de sandbox para el laboratorio Docker; 17 pruebas nuevas del contrato.
+- 70/70 pruebas automatizadas Node verificadas; ejecución Docker y Windows pendiente.
+- Sin modificación de Ollama, sin servicios nuevos persistentes ni ampliación de timeout.
+
 ## 0.1.2 — Configuración de proveedores Ollama
 
 - Selección persistente de Docker (20006) y Windows (20007), con prioridad de OLLAMA_URL.

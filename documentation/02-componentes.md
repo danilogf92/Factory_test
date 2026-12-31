@@ -78,3 +78,7 @@ loop.js recibe un tercer argumento opcional executor, que por defecto es execute
 - `src/examples/ollama-benchmark.js`: dos consultas secuenciales con criterio de aceptación y métricas.
 - `src/scripts/start-ollama-windows.ps1`: arranque opcional del servidor nativo ya disponible, sin modificar Docker.
 - `tests/ollama-provider.test.js`: pruebas del nuevo contrato y del alcance permitido del actualizador.
+
+## 0.2.0: separación del runner
+
+Los archivos src/sandbox/resource-limits.js e isolation-policy.js declaran restricciones y montajes; src/runners/docker-runner.js maneja create/start/inspect/rm y la limpieza identificada. src/tools/run-tests.js interpreta la evidencia. code-repair.js bloquea ante fallos de infraestructura y conserva el candidato.
