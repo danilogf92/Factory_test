@@ -6,6 +6,7 @@ const CONFIG_FILE = path.resolve(__dirname, "../../.ollama.local.json");
 const PROVIDERS = Object.freeze({
   docker: "http://127.0.0.1:20006",
   windows: "http://127.0.0.1:20007",
+  native: "http://127.0.0.1:11434",
 });
 
 // La URL es un origen HTTP, nunca una ruta de API ni una credencial.
@@ -26,7 +27,7 @@ function validateUrl(value) {
 
 function validateProvider(provider) {
   if (!Object.hasOwn(PROVIDERS, provider)) {
-    throw new TypeError("Proveedor inválido. Usa docker o windows.");
+    throw new TypeError("Proveedor inválido. Usa docker, windows o native.");
   }
   return provider;
 }
@@ -45,7 +46,7 @@ function resolveProvider({ env = process.env, configFile = CONFIG_FILE } = {}) {
   }
   let data;
   try { data = JSON.parse(config); }
-  catch { throw new Error("Configuración local de Ollama inválida. Usa npm run ollama:config -- set windows o docker."); }
+  catch { throw new Error("Configuración local de Ollama inválida. Usa npm run ollama:config -- set windows, native o docker."); }
   if (!data || data.version !== 1) throw new Error("Versión de configuración Ollama no admitida.");
   const provider = validateProvider(data.provider);
   return { provider, baseUrl: PROVIDERS[provider], source: "local" };

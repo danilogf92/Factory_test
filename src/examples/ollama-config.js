@@ -13,7 +13,7 @@ function main(args) {
       console.warn("OLLAMA_URL tiene prioridad. Elimina esa variable para usar la preferencia local.");
     }
   } else {
-    throw new Error("Uso: npm run ollama:config -- show | set windows | set docker");
+    throw new Error("Uso: npm run ollama:config -- show | set windows | set native | set docker");
   }
 }
 if (require.main === module) {

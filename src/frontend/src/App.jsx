@@ -11,7 +11,7 @@ import {TaskDetail} from "./components/TaskDetail.jsx";
 const EMPTY=[];
 export default function App(){
   const health=usePolling(api.health,15000);
-  const catalog=usePolling(api.models,0);
+  const catalog=usePolling(api.models,15000);
   const jobs=usePolling(api.tasks,2000);
   const [selected,setSelected]=useState(null);
   const [busy,setBusy]=useState(false);
@@ -49,15 +49,15 @@ export default function App(){
     void act(()=>api.resume()).catch(()=>{});
   }
   return <main className="shell">
-    <header className="header"><div className="brand"><div className="logo" aria-hidden="true"><i/><i/><i/><i/></div><div><h1>Learn IA Factory</h1><span>Harness local · v0.7.0</span></div></div>
+    <header className="header"><div className="brand"><div className="logo" aria-hidden="true"><i/><i/><i/><i/></div><div><h1>Learn IA Factory</h1><span>Harness local · v0.7.1</span></div></div>
       <button className="secondary" onClick={()=>{health.refresh();jobs.refresh();catalog.refresh();}}>Actualizar sistema</button>
     </header>
     <div className="heading"><div><h2>Centro de ejecución</h2><p>Envía tareas y verifica el resultado del harness.</p></div><span className={"connection "+(apiReady?"success":"warning")}><span className={"dot "+(apiReady?"success":"warning")}/>{apiReady?"API conectada":"Sin conexión confirmada"}</span></div>
     <div className="signals">
       <Signal label="API Express" value={apiReady?"Conectada":jobs.error?"Desconectada":"Comprobando"} detail="127.0.0.1 · backend local" tone={apiReady?"success":"warning"}/>
-      <Signal label="Ollama" value={ready?"Disponible":health.error||health.data?"No confirmado":"Comprobando"} detail={health.data?.ollama?.provider?"Proveedor: "+health.data.ollama.provider:"Estado de la sonda HTTP"} tone={ready?"success":"warning"}/>
+      <Signal label="Ollama" value={ready?"Disponible":health.error||health.data?"No confirmado":"Comprobando"} detail={health.data?.ollama?.baseUrl?health.data.ollama.baseUrl+(health.data.ollama.code?" · "+health.data.ollama.code:""):health.data?.ollama?.code||"Estado de la sonda HTTP"} tone={ready?"success":"warning"}/>
       <Signal label="Cola de ejecución" value={queue?(queue.paused?"Pausada":queue.active?"Ocupada":"Libre"):"Sin datos"} detail={queue?queue.queued+" en espera · "+(queue.active?"1 activa":"0 activas"):"No consultada"} tone={queue&&!queue.paused?"success":"warning"}/>
-      <Signal label="Modelos" value={catalog.data?String(models.length):"—"} detail={catalog.error?"Inventario no actualizado":"Catálogo del proveedor"} tone={catalog.data&&!catalog.error?"success":"warning"}/>
+      <Signal label="Modelos" value={catalog.data?String(models.length):"—"} detail={catalog.error?"Inventario no actualizado":catalog.data&&!models.length?"Sin modelos en este proveedor":"Catálogo del proveedor"} tone={catalog.data&&!catalog.error?"success":"warning"}/>
     </div>
     {queue?.paused&&<div className="queue-alert" role="alert"><div><strong>Cola pausada</strong><p>Diagnostica el bloqueo antes de reanudar. No se repetirá la tarea bloqueada.</p></div><button className="secondary" disabled={!ready||busy} onClick={resume}>Reanudar cola</button></div>}
     {operationError&&<div className="notice danger" role="alert">{operationError}</div>}

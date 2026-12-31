@@ -23,7 +23,7 @@ async function waitFor(request,id,status) {
 }
 test("HTTP real: salud y listado de modelos",async t=>{
   const {request}=await fixture(t);
-  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.7.0");
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.7.1");
   const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
 });
 test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{
@@ -135,4 +135,27 @@ test("HTTP RBAC: copia nueva de catálogo sin consultar Ollama ni sobrescribir p
  const result=await post("/api/projects",input);assert.equal(result.status,201);assert.equal(result.body.template,"rbac");
  assert.equal((await post("/api/projects",input)).status,409);
  assert.equal((await request("/api/projects")).body.projects[0].template,"rbac");
+});
+
+test("HTTP real: conservar diagnóstico de proveedor caído y recuperar el catálogo",async t=>{
+  const config={provider:"native",source:"local",baseUrl:"http://127.0.0.1:11434"};
+  let available=false;
+  const calls=[];
+  const ollama=createOllamaService({resolve:()=>config,request:async(url,options)=>{
+    calls.push([new URL(url).origin,options.method||"GET"]);
+    if(!available)return new Response(null,{status:401});
+    if(options.method==="HEAD")return new Response(null,{status:200});
+    return Response.json({models:[{name:input.model,size:42}]});
+  }});
+  const {request}=await fixture(t,{ollama});
+  const failed=await request("/api/health");
+  assert.equal(failed.status,503);
+  assert.equal(failed.body.ollama.baseUrl,config.baseUrl);
+  assert.equal(failed.body.ollama.provider,"native");
+  assert.equal(failed.body.ollama.code,"HTTP_ERROR");
+  assert.equal((await request("/api/models")).status,503);
+  available=true;
+  assert.equal((await request("/api/health")).status,200);
+  assert.deepEqual((await request("/api/models")).body.models,[{name:input.model,size:42}]);
+  assert.ok(calls.every(([url])=>url===config.baseUrl));
 });

@@ -97,3 +97,11 @@ test("Actualizador admite infraestructura versionada sin permitir datos ni crede
   for (const name of ["infrastructure/compose.yaml","infrastructure/docker/runner/Dockerfile","infrastructure/scripts/start.ps1"]) assert.equal(allowed(name),true,name);
   for (const name of ["infrastructure/.env","infrastructure/data/db.json","infrastructure/scripts/secret.json",".ollama.local.json","workspace/data.js"]) assert.equal(allowed(name),false,name);
 });
+
+test("Persistir perfil nativo estándar sin cambiar el modelo ni el proveedor Docker", t => {
+  const options=fixture(t);
+  saveProvider("native",options.configFile);
+  assert.deepEqual(resolveProvider(options),{provider:"native",baseUrl:"http://127.0.0.1:11434",source:"local"});
+  options.env.OLLAMA_URL="http://127.0.0.1:20006";
+  assert.equal(resolveProvider(options).source,"environment");
+});

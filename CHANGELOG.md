@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 0.7.1 — Recuperación del catálogo Ollama (candidato)
+
+- Consulta periódica del catálogo: se recupera tras un arranque tardío del proveedor sin reenviar inferencias.
+- Perfil nativo estándar 11434; Docker 20006 y Windows 20007 preservados.
+- Diagnóstico de origen y error HTTP en salud degradada; no se cambia de instancia sin elección explícita.
+- Verificación de Ollama real en Windows pendiente.
+
 ## 0.7.0 — RBAC (candidato)
 
 - Plantilla RBAC 1.0.0 en catálogo, independiente de BASE y AUTH 1.0.1, con puertos 21300/21301.

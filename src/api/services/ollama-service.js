@@ -3,12 +3,13 @@ const { createOllamaClient } = require("../../llm/ollama");
 const { ApiError } = require("./task-service");
 function createOllamaService({resolve=resolveProvider,request=globalThis.fetch}={}) {
   async function health() {
+    let config;
     try {
-      const config=resolve();
+      config=resolve();
       const result=await createOllamaClient({baseUrl:config.baseUrl,request}).checkHealth();
-      return {ready:true,provider:config.provider,source:config.source,...result};
+      return {ready:true,provider:config.provider,source:config.source,baseUrl:config.baseUrl,...result};
     } catch(error) {
-      return {ready:false,code:error.name==="InfrastructureError"?error.code:"PROVIDER_UNAVAILABLE"};
+      return {ready:false,...(config?{provider:config.provider,source:config.source,baseUrl:config.baseUrl}:{}),code:!config?"PROVIDER_CONFIG_INVALID":error.name==="InfrastructureError"?error.code:"PROVIDER_UNAVAILABLE"};
     }
   }
   async function models() {

@@ -1,4 +1,4 @@
-# Learn IA Factory — v0.7.0
+# Learn IA Factory — v0.7.1
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
@@ -11,12 +11,14 @@ Abrir http://127.0.0.1:21001. Los comandos independientes anteriores siguen disp
 
 ## Inicio rápido
 
-Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en el perfil seleccionado (Docker 20006 o Windows 20007). El CLI no requiere paquetes npm. La API Express se instala con npm run api:install (ver lección 10).
+Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en el perfil seleccionado (Docker 20006, Windows 20007 o nativo estándar 11434). El CLI no requiere paquetes npm. La API Express se instala con npm run api:install (ver lección 10).
 
 ```powershell
 node --test
 npm run demo:sandbox
 npm run ollama:config -- show
+# Si se usa la aplicación Ollama estándar en el puerto 11434:
+# npm run ollama:config -- set native
 # Seleccionar si se usa Ollama nativo de Windows:
 npm run ollama:config -- set windows
 node src/examples/ollama-health-demo.js --inferir
@@ -120,3 +122,9 @@ Se comprueba la versión inicial, se validan los archivos y sus hashes, se respa
 ## Licencia
 
 No se ha asignado una licencia en esta versión. El propietario debe decidirla antes de distribuir el proyecto públicamente.
+
+## Diagnóstico de Ollama (0.7.1)
+
+El panel muestra el origen configurado y el código de error cuando la sonda falla. El catálogo se actualiza cada 15 s tras cada consulta completada, incluso si Ollama se inicia después de la fábrica. No se cambia automáticamente la instancia ni se inicia o descarga ningún modelo. Si hay un inventario vacío, comprobar la carpeta de modelos de esa instancia. La variable OLLAMA_URL sigue teniendo prioridad.
+
+Prueba desde PowerShell: `curl.exe --max-time 5 http://127.0.0.1:20006/api/tags`, en 20007 y en 11434. Guarda el perfil que responda con tus modelos: `npm run ollama:config -- set docker`, `set windows` o `set native`.

@@ -114,3 +114,11 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Runtime Linux: fábrica 21000/21001, POST RBAC 201, duplicado 409, YAML generado válido; NestJS 21300 y Vite 21301 sirvieron interfaz y API por proxy con health 200, dependencias ausentes 503 y administración sin sesión 401.
 - Docker, MongoDB y Redis reales no disponibles aquí; pendiente comprobar índices, persistencia, bootstrap de Super Admin y flujo visual completo en Windows. Estado: candidato de desarrollo verificado localmente, no versión estable ni apta para producción.
 - Repositorio indicado por usuario: Factory_test. Conexión GitHub confirmada, pero el entorno actual no expuso herramientas de repositorio y CLI sin sesión; no se creó commit remoto ni rama sin verificar su contenido. El paquete incremental parte de la última fuente entregada (0.6.1).
+
+## Actualización 0.7.1 (candidato; pendiente Windows)
+
+- Usuario confirmó el flujo de Super Admin de RBAC. GitHub main actualizado a 0.7.0 (commit 290ebd4); historial de 0.6.1 preservado.
+- Reporte: catálogo de Ollama ausente. La v0.7.0 ejecuta la consulta al montaje o al pulsar actualizar: no se vuelve a cargar automáticamente cuando la instancia se recupera. La causa específica del entorno Windows sigue por comprobar.
+- Se añade consulta periódica sin solapamiento, perfil nativo 11434 y diagnóstico de la URL efectiva en estado degradado; no se cambia el origen automáticamente ni se tocan modelos, volúmenes o tareas.
+- Gates locales: 104 pruebas harness y 11 HTTP Express, build de frontend. El flujo HTTP real por proxy Vite se prueba con una instancia Ollama simulada, primero no disponible y luego recuperada. No es validación de inferencia real.
+- Navegador local no ejecutable (Chromium sin binario): interacción visual del catálogo y disponibilidad del Ollama del usuario pendientes; no avanzar a la v0.8.0 hasta que se comprueben.
