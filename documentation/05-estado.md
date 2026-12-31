@@ -67,3 +67,11 @@ Cada versión debe actualizar documentación, changelog, pruebas y las evidencia
 - Evidencia del usuario en 0.2.0: 70/70 pruebas Node en Windows, Compose válido, runner Docker rechazado antes de ejecutar pruebas por compresión con max-file=1. Limpieza REMOVED, lista de runners vacía, reparación BLOCKED y candidato/incident.json conservados.
 - Corrección de la configuración local por contenedor, sin tocar daemon.json ni los límites. 3 pruebas nuevas reproducen el contrato defectuoso y la clasificación; 73/73 pasan en Node.js 24.24.0 Linux.
 - Pendiente: sonda Compose realmente ejecutada (no solo config), seis pruebas sandbox, reparación factorial y limpieza en Windows. No pasar a Express hasta validar.
+
+
+## Actualización 0.3.0
+
+- Usuario confirmó en Windows la v0.2.1: 73/73 base, sonda Compose Node 22.23.3, 6/6 sandbox, REMOVED y reparación factorial 2/6 -> 6/6. Cierre de Docker Runners.
+- API Express 5.3.0, cola FIFO en memoria y API local. Pruebas: 82 base y 7 HTTP real (89 totales) sobre Linux Node 24.24.0.
+- Gate HTTP extremo a extremo con Ollama HTTP simulado, no inferencia real. Pendiente verificar Express y Ollama/Docker reales del usuario.
+- La próxima etapa 0.4.0 será frontend React, después de confirmar estos laboratorios.

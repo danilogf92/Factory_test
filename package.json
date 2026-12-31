@@ -1,6 +1,6 @@
 {
   "name": "learn-ia-factory",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Harness educativo para IA local y desarrollo de software",
   "type": "commonjs",
@@ -16,6 +16,10 @@
     "demo:health": "node src/examples/ollama-health-demo.js",
     "ollama:config": "node src/examples/ollama-config.js",
     "ollama:benchmark": "node src/examples/ollama-benchmark.js",
-    "demo:sandbox": "node src/examples/sandbox-demo.js"
+    "demo:sandbox": "node src/examples/sandbox-demo.js",
+    "api:install": "npm ci --prefix src/api --ignore-scripts --no-audit --no-fund",
+    "api:start": "node src/api/server.js",
+    "test:api": "node --test src/api/http.check.cjs",
+    "api:demo": "node src/examples/api-demo.js"
   }
 }

@@ -104,3 +104,7 @@ La configuración del proveedor se separa del motor y es independiente de la san
 ## 0.2.0: runner aislado
 
 El adaptador Ollama solo genera; el runner administra el ciclo de vida del contenedor y su evidencia. El quality gate en run-tests.js exige estado confirmado y TAP. Consulte la lección 09.
+
+## 0.3.0: capa HTTP
+
+Express en loopback 21000 expone el motor existente a través de rutas, controladores y un servicio de tareas. La cola serializa ejecuciones dentro del proceso. Véase lección 10.

@@ -66,3 +66,7 @@ Repetir la tarea factorial, inspeccionar los archivos attempt-1 y attempt-2 y co
 ## 0.2.0: gate de infraestructura
 
 El código de salida debe coincidir con el estado Docker. Un error de entorno o informe inválido devuelve BLOCKED, no provoca un nuevo prompt de corrección. Ejecute npm run demo:sandbox para los seis controles del aislamiento y node --test para las 70 pruebas Node.
+
+## 0.3.0: gate HTTP
+
+Tras npm run api:install, ejecutar node --test (82) y npm run test:api (7). El segundo abre puertos loopback temporales y prueba HTTP real. La prueba integrada utiliza Ollama simulado; el usuario ejecuta api:demo y api:demo -- --factorial para comprobar inferencia y Docker reales.

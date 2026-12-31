@@ -72,3 +72,7 @@ BLOCKED incluye failure (code, phase, httpStatus, transportCode, retryable, infe
 ## 0.2.0: contrato de runTests
 
 Conserva passed, exitCode, durationMs, stdout, stderr y report. Añade status (PASSED/FAILED/BLOCKED), containerName, cleanup (REMOVED/ABSENT/NOT_CREATED/UNCONFIRMED), y failure (code, phase, message cuando hay bloqueo). La reparación no envía código al LLM ante BLOCKED.
+
+## 0.3.0: ejecución REST
+
+POST /api/tasks crea un UUID PENDING (201), POST /api/tasks/:id/execute encola (202), GET /api/tasks/:id consulta el estado. Estados terminales PASSED/FAILED/STALLED/BLOCKED. La cola pausa ante BLOCKED; resume no vuelve a ejecutar tareas terminales. Detalles en lección 10.

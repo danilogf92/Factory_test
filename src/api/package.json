@@ -1,0 +1,7 @@
+{
+  "name": "learn-ia-factory-api",
+  "version": "0.3.0",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": { "express": "5.3.0" }
+}

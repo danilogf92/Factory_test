@@ -93,3 +93,7 @@ No subir .ollama.local.json, sus temporales, paquetes RAR, respaldos ni candidat
 ## 0.2.0: operación de runners
 
 Los contenedores son temporales; no hay servidor adicional. infrastructure/scripts/status.cmd lista el proyecto y stop.cmd recibe un nombre exacto, valida identidad y etiqueta antes de limpiar por ID. Consulte infrastructure/README.md y la lección 09.
+
+## 0.3.0: primera dependencia npm
+
+El RAR no incorpora node_modules. Ejecutar npm run api:install (npm ci en src/api), luego npm run test:api y npm run api:start. Commit del lockfile src/api/package-lock.json, no node_modules. API 21000 local; comprobar tareas antes de cerrar la terminal.

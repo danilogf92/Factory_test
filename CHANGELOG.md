@@ -1,5 +1,14 @@
 # Historial de versiones
 
+## 0.3.0 — API REST y cola asíncrona
+
+- Express 5.3.0 en src/api con lockfile y comandos de instalación y arranque local.
+- Endpoints de salud, modelos, tareas, ejecución y reanudación explícita.
+- Una ejecución activa, UUID, estados consultables, prevención de duplicados, pausa ante BLOCKED.
+- Validación de entradas y receta factorial fija. Loopback, restricción Host/Origin, errores JSON.
+- Cliente de demostración y 9 pruebas base + 7 HTTP nuevas; 89 en total. La verificación en Windows real está pendiente.
+- Sin persistencia de cola, autenticación ni frontend; sin cambios al motor y runner verificados.
+
 ## 0.2.1 — Compatibilidad del driver de logs de Docker
 
 - En Windows 0.2.0, el daemon rechazó local/max-file=1 con compresión predeterminada. Se añade compress=false tanto al runner como a Compose; se mantiene max-size=1m y max-file=1.

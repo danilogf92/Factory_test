@@ -1,0 +1,99 @@
+// Gate HTTP independiente: requiere npm ci --prefix src/api.
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const http=require("node:http");
+const {createApp}=require("./app");
+const {createTaskService}=require("./services/task-service");
+const {createOllamaService}=require("./services/ollama-service");
+const input={type:"text",prompt:"¿Cuánto es 2+2?",expected:"4",model:"qwen2.5-coder:7b"};
+async function fixture(t,options={}) {
+  const service=options.service||createTaskService({execute:async()=>({status:"PASSED",response:"4"})});
+  const ollama=options.ollama||{health:async()=>({ready:true,provider:"windows"}),models:async()=>[{name:input.model,size:42}]};
+  const server=createApp({service,ollama}).listen(0,"127.0.0.1");
+  await new Promise((resolve,reject)=>{server.once("listening",resolve);server.once("error",reject);});
+  t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
+  const base="http://127.0.0.1:"+server.address().port;
+  async function request(path,options={}) {const res=await fetch(base+path,options);return {status:res.status,location:res.headers.get("location"),body:await res.json()};}
+  const post=(path,body)=>request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  return {request,post,service,base};
+}
+async function waitFor(request,id,status) {
+  for(let i=0;i<100;i++){const r=await request("/api/tasks/"+id);if(r.body.status===status)return r.body;await new Promise(r=>setTimeout(r,10));}
+  throw Error("Estado esperado no alcanzado");
+}
+test("HTTP real: salud y listado de modelos",async t=>{
+  const {request}=await fixture(t);
+  const health=await request("/api/health");assert.equal(health.status,200);assert.equal(health.body.version,"0.3.0");
+  const models=await request("/api/models");assert.deepEqual(models.body.models,[{name:input.model,size:42}]);
+});
+test("HTTP real: crear, ejecutar 202, consultar y evitar duplicación",async t=>{
+  const {post,request}=await fixture(t);
+  const created=await post("/api/tasks",input);
+  assert.equal(created.status,201);assert.equal(created.body.status,"PENDING");
+  const id=created.body.id;assert.equal(created.location,"/api/tasks/"+id);
+  const accepted=await post(created.location+"/execute",{});
+  assert.equal(accepted.status,202);assert.equal(accepted.body.status,"QUEUED");
+  assert.equal((await waitFor(request,id,"PASSED")).result.response,"4");
+  assert.equal((await post(created.location+"/execute",{})).status,409);
+  assert.equal((await request("/api/tasks")).body.tasks.length,1);
+});
+test("HTTP real: tarea bloqueada pausa cola y reanudación no repite",async t=>{
+  let calls=0;
+  const service=createTaskService({execute:async()=>({status:++calls===1?"BLOCKED":"PASSED"})});
+  const {post,request}=await fixture(t,{service});
+  const a=await post("/api/tasks",input),b=await post("/api/tasks",{type:"factorial"});
+  await post(a.location+"/execute",{});await post(b.location+"/execute",{});
+  await waitFor(request,a.body.id,"BLOCKED");
+  assert.equal((await request(b.location)).body.status,"QUEUED");
+  assert.equal((await post("/api/queue/resume",{})).status,202);
+  await waitFor(request,b.body.id,"PASSED");assert.equal(calls,2);
+});
+test("HTTP real: cuerpo inválido, no autorizado, desconocido y demasiado grande",async t=>{
+  const {post,request}=await fixture(t);
+  assert.equal((await post("/api/tasks",{type:"factorial",filename:"evil.js"})).status,400);
+  assert.equal((await request("/api/tasks/unknown")).status,404);
+  assert.equal((await request("/api/bogus")).status,404);
+  assert.equal((await request("/api/tasks",{method:"POST",headers:{"Content-Type":"text/plain"},body:"x"})).status,415);
+  assert.equal((await request("/api/tasks",{method:"POST",headers:{"Content-Type":"application/json"},body:"{"})).status,400);
+  assert.equal((await post("/api/tasks",{...input,prompt:"x".repeat(20000)})).status,413);
+});
+test("HTTP real: bloquear Host y Origin externos",async t=>{
+  const {request,base}=await fixture(t);
+  assert.equal((await request("/api/tasks",{method:"POST",headers:{Origin:"https://foreign.invalid","Content-Type":"application/json"},body:JSON.stringify(input)})).status,403);
+  const status=await new Promise((resolve,reject)=>{
+    const req=http.get(base+"/api/health",{headers:{Host:"foreign.invalid"}},res=>{res.resume();resolve(res.statusCode);});req.on("error",reject);
+  });
+  assert.equal(status,403);
+});
+test("HTTP real: Ollama no disponible devuelve 503 sin catálogo inventado",async t=>{
+  const ollama=createOllamaService({resolve:()=>({baseUrl:"http://127.0.0.1:20007"}),request:async()=>new Response(null,{status:401})});
+  const {request}=await fixture(t,{ollama});
+  assert.equal((await request("/api/health")).status,503);
+  const models=await request("/api/models");assert.equal(models.status,503);assert.equal(models.body.error.code,"MODEL_LIST_UNAVAILABLE");
+});
+test("HTTP extremo a extremo: Express, motor real y adaptador con Ollama HTTP simulado",async t=>{
+  let posts=0;
+  const provider=http.createServer((req,res)=>{
+    if(req.method==="HEAD"){res.end();return;}
+    if(req.url==="/api/tags"){res.setHeader("Content-Type","application/json");res.end(JSON.stringify({models:[{name:input.model,size:42}]}));return;}
+    if(req.method==="POST"&&req.url==="/api/generate"){
+      posts++;req.resume();res.setHeader("Content-Type","application/json");
+      res.end(JSON.stringify({model:input.model,response:"4",done:true,done_reason:"stop",eval_count:2,eval_duration:1000000}));return;
+    }
+    res.statusCode=404;res.end();
+  }).listen(0,"127.0.0.1");
+  await new Promise((resolve,reject)=>{provider.once("listening",resolve);provider.once("error",reject);});
+  t.after(async()=>{provider.closeAllConnections();await new Promise(resolve=>provider.close(resolve));});
+  const previous=process.env.OLLAMA_URL;
+  process.env.OLLAMA_URL="http://127.0.0.1:"+provider.address().port;
+  try {
+    const {request,post}=await fixture(t,{service:createTaskService(),ollama:createOllamaService()});
+    assert.equal((await request("/api/health")).status,200);
+    const created=await post("/api/tasks",input);
+    assert.equal((await post(created.location+"/execute",{})).status,202);
+    const result=await waitFor(request,created.body.id,"PASSED");
+    assert.equal(result.result.response,"4");assert.equal(result.result.attempts,1);assert.equal(posts,1);
+  } finally {
+    if(previous===undefined)delete process.env.OLLAMA_URL;else process.env.OLLAMA_URL=previous;
+  }
+});

@@ -82,3 +82,7 @@ loop.js recibe un tercer argumento opcional executor, que por defecto es execute
 ## 0.2.0: separación del runner
 
 Los archivos src/sandbox/resource-limits.js e isolation-policy.js declaran restricciones y montajes; src/runners/docker-runner.js maneja create/start/inspect/rm y la limpieza identificada. src/tools/run-tests.js interpreta la evidencia. code-repair.js bloquea ante fallos de infraestructura y conserva el candidato.
+
+## 0.3.0: archivos API
+
+server.js arranca Express; app.js instala middleware y rutas; controllers traducen HTTP, services validan y administran cola. Ollama-service consulta salud y catálogo sin alterar el adaptador existente. Véase tabla de archivos de la lección 10.

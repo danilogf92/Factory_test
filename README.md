@@ -1,10 +1,10 @@
-# Learn IA Factory — v0.2.1
+# Learn IA Factory — v0.3.0
 
 Proyecto educativo para aprender **Harness Engineering** con JavaScript, Node.js, Ollama y Docker, desde cero hasta un agente de programación con reparación basada en pruebas reales.
 
 ## Inicio rápido
 
-Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en el perfil seleccionado (Docker 20006 o Windows 20007). No requiere instalar paquetes npm.
+Requisitos: Node.js 22.15+ (desarrollo original 25.4), Docker con la imagen local `node:22-alpine`, y Ollama accesible en el perfil seleccionado (Docker 20006 o Windows 20007). El CLI no requiere paquetes npm. La API Express se instala con npm run api:install (ver lección 10).
 
 ```powershell
 node --test
@@ -34,6 +34,18 @@ La última prueba necesita inferencia local. La versión 0.1.1 detecta y clasifi
 
 - [Lección 09: Docker Runners](documentation/lecciones/09-docker-runners.md)
 - [Infraestructura](infrastructure/README.md)
+
+- [Lección 10: API REST Express](documentation/lecciones/10-api-express.md)
+
+## API local (0.3.0)
+
+```powershell
+npm run api:install
+npm run test:api
+npm run api:start
+```
+
+Desde otra terminal: `npm run api:demo` o `npm run api:demo -- --factorial`. API en 127.0.0.1:21000; tareas en memoria, sin autenticación ni acceso remoto.
 
 ## Actualizaciones
 
